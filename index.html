@@ -286,6 +286,8 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .gi{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.gi>span{flex:1;font-size:13.5px;color:var(--mute);line-height:1.45}.gi b{display:block;color:var(--ink);font-size:15px}
 .gi.ok b{text-decoration:line-through;color:var(--mute)}.gi .btn{flex:none;display:flex;align-items:center;gap:4px;min-height:40px}.gi .btn svg{width:16px;height:16px}
 .gtick{flex:none;width:34px;height:34px;margin:3px 0;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;padding:0}.gtick svg{width:16px;height:16px;stroke-width:3}.gi.ok .gtick{background:var(--green);border-color:var(--green)}
+.dsearch{width:100%;margin:10px 0 6px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--sub);color:var(--ink);font:inherit;font-size:15px}
+.dfil{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}.dfil button{border:1.5px solid var(--line);background:var(--bg);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700;min-height:36px}.dfil button.on{background:var(--brandsoft);border-color:var(--brand);color:var(--brandink)}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -520,7 +522,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.6';
+const BUILD = '2026-11-29.7';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -1122,7 +1124,8 @@ const NTFY = 'https://ntfy.sh', BASE = location.origin + location.pathname, DEMO
 const STORE = 'whoscam-store-v1', KEEP = ['dq', 'instOff', 'big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
 function chatTitle(){ const r = S.result;
   if (S.rec) return S.rec.sent ? '已通報銀行' : S.rec.who === 'family' ? '家人求助' : '我被騙了';
-  if (r) return r.type && r.type !== '一般對話' ? '疑似' + r.type.replace(/^疑似/, '') : '一般對話';
+  if (r && (r.phoneOnly || r.idOnly || r.type === '官方網址')) return r.type;
+  if (r) return r.type && r.type !== '一般對話' ? '疑似' + r.type.replace(/^疑似/, '') : '沒問題：' + ((r.text || '').replace(/\s+/g, ' ').replace(/^[^：:]{1,8}[：:]/, '').trim().slice(0, 12) || '一般對話');
   const m = S.msgs.find(x => x.from === 'me' && (x.kind === 'text' || x.kind === 'conv'));
   return m ? String(m.label || (Array.isArray(m.text) ? m.text.join(' ') : m.text)).slice(0, 18) : '新對話'; }
 function commitChat(){ if (!S.msgs.some(m => m.from === 'me')) return;
@@ -1148,11 +1151,24 @@ function openDrawer(){ renderDrawer(); const d = $('#drawer'); if (!d.classList.
   p.addEventListener('touchmove', e => { if (x0 == null) return; dx = Math.min(0, e.touches[0].clientX - x0); p.style.transform = dx ? `translateX(${dx}px)` : ''; }, {passive:true});
   p.addEventListener('touchend', () => { if (x0 == null) return; p.style.transition = ''; p.style.transform = ''; if (dx < -70) closeDrawer(); x0 = null; }); })();
 function closeDrawer(){ const d = $('#drawer'); if (d) d.classList.remove('on'); }
-function renderDrawer(){ const groups = []; S.chats.forEach(c => { const k = dayKey(c.updated || c.time); let g = groups.find(x => x.k === k); if (!g) groups.push(g = {k, cs:[]}); g.cs.push(c); });
+let DF = {q:'', lv:'all'};
+function chatText(c){ return [c.title || ''].concat((c.msgs || []).map(m => m.kind === 'text' ? (m.text || []).join(' ') : m.kind === 'conv' ? m.text || '' : m.kind === 'result' && m.r ? [m.r.type, m.r.why].join(' ') : '')).join(' ').toLowerCase(); }
+function renderDList(){ const q = DF.q.trim().toLowerCase(), groups = [];
+  const list = S.chats.filter(c => (DF.lv === 'all' || c.level === DF.lv) && (!q || chatText(c).includes(q)));
+  list.forEach(c => { const k = dayKey(c.updated || c.time); let g = groups.find(x => x.k === k); if (!g) groups.push(g = {k, cs:[]}); g.cs.push(c); });
+  $('#dlist').innerHTML = groups.length ? groups.map(g => `<div class="dgrp">${g.k}</div>` + g.cs.map(c => `<div class="ditem ${c.id === S.cur ? 'cur' : ''}"><button class="dopen" data-chat="${c.id}"><i class="lv ${c.level || 'none'}"></i><span><b>${esc(c.title || '對話')}</b><span>${fmtT(c.updated || c.time)}</span></span></button><button class="ddel" data-del="${c.id}" aria-label="刪除這筆">${I('trash')}</button></div>`).join('')).join('')
+    : `<p class="lede" style="text-align:center;margin:24px 8px">${S.chats.length ? '找不到符合的紀錄' : '還沒有對話紀錄'}</p>`;
+  $$('.dfil button').forEach(b => b.classList.toggle('on', b.dataset.lv === DF.lv)); }
+function renderDrawer(){
   $('#dpanel').innerHTML = `<div class="dhead"><b>對話紀錄</b><button class="iconbtn" data-dclose aria-label="關閉">${I('x')}</button></div>
   <button class="btn" data-act="newchat" data-label="">${I('edit')}新對話</button>
-  <div class="dlist">${groups.map(g => `<div class="dgrp">${g.k}</div>` + g.cs.map(c => `<div class="ditem ${c.id === S.cur ? 'cur' : ''}"><button class="dopen" data-chat="${c.id}"><i class="lv ${c.level || 'none'}"></i><span><b>${esc(c.title || '對話')}</b><span>${fmtT(c.updated || c.time)}</span></span></button><button class="ddel" data-del="${c.id}" aria-label="刪除這筆">${I('trash')}</button></div>`).join('')).join('') || '<p class="lede" style="padding:14px 6px">還沒有紀錄。<br>檢查過的對話會自動存在這裡，只存在你的手機。</p>'}</div>
+  ${S.chats.length > 1 ? `<input class="dsearch" id="dsearch" type="search" placeholder="搜尋紀錄，例如：投資、LINE" value="${esc(DF.q)}" aria-label="搜尋對話紀錄">
+  <div class="dfil">${[['all', '全部'], ['high', '高風險'], ['mid', '有點可疑'], ['low', '沒問題']].map(([k, t]) => `<button data-lv="${k}">${t}</button>`).join('')}</div>` : ''}
+  <div class="dlist" id="dlist"></div>
   ${S.chats.length ? '<button class="link" id="dclear" style="margin:8px 6px;color:var(--red)">清除全部紀錄</button>' : ''}`;
+  renderDList();
+  const ds = $('#dsearch'); if (ds) ds.oninput = () => { DF.q = ds.value; renderDList(); };
+  $$('.dfil button').forEach(b => b.onclick = () => { DF.lv = b.dataset.lv; renderDList(); });
   const dc = $('#dclear'); if (dc) dc.onclick = () => { if (dc.dataset.ok){ S.chats = []; newChat(); save(); render(); renderDrawer(); toast('已清除全部紀錄'); } else { dc.dataset.ok = 1; dc.textContent = '再按一次確認清除'; } }; }
 function load(){ try { const o = JSON.parse(localStorage.getItem(STORE) || 'null'); if (o) KEEP.forEach(k => { if (o[k] !== undefined) S[k] = o[k]; }); } catch (e) {} }
 const rid = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return 'whoscam-' + [...a].map(x => (x % 36).toString(36)).join(''); };
