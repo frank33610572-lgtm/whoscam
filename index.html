@@ -268,6 +268,7 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .aa{border:1.5px solid var(--line);background:var(--bg);color:var(--brandink);border-radius:99px;height:40px;padding:0 12px;font:800 16px ui-rounded,-apple-system,"SF Pro Rounded",system-ui,sans-serif;flex:none}
 :root[data-big] .aa{background:var(--brandsoft);border-color:var(--brand)}
 :root[data-big] .view,:root[data-big] .compose,:root[data-big] .sheet{zoom:1.15}
+.vbtns{display:flex;gap:10px;margin-top:12px}.vbtns .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.vbtns .btn svg{width:18px;height:18px}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -498,9 +499,9 @@ const COLORS = ['#4f46e5','#0e9f6e','#d97706','#db2777'];
 
 const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, msgs:[], busy:false, shots:[], result:null, flow:null,
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
-  rec:null, pts:120, today:0, done:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
+  rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-27.2';
+const BUILD = '2026-11-29.1';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -1047,7 +1048,7 @@ const HOME = {title:() => 'Whoscam', html:() => {
   after:() => { $('#nexttip').onclick = () => { S.tip++; render(false); }; }};
 // ---------- real family circle (ntfy.sh) ----------
 const NTFY = 'https://ntfy.sh', BASE = location.origin + location.pathname, DEMO = /[?&]demo/.test(location.search);
-const STORE = 'whoscam-store-v1', KEEP = ['big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'codes', 'log', 'tip', 'chats'];
+const STORE = 'whoscam-store-v1', KEEP = ['big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
 function chatTitle(){ const r = S.result;
   if (S.rec) return S.rec.sent ? '已通報銀行' : S.rec.who === 'family' ? '家人求助' : '我被騙了';
   if (r) return r.type && r.type !== '一般對話' ? '疑似' + r.type.replace(/^疑似/, '') : '一般對話';
@@ -1313,19 +1314,28 @@ const LEARN = {title:() => '防詐小劇場', html:() => { const nextR = SHOP.fi
   <div class="sec"><h3>兌換好禮</h3><span class="lede" style="margin:0;font-size:13.5px">示範商家</span></div>
   <div class="card" style="padding-top:2px;padding-bottom:2px">${SHOP.map(r => `<div class="rw"><span><b>${r.n}</b><span>${r.p} 點</span></span><button class="btn soft small" data-buy="${r.id}" ${S.pts < r.p ? 'disabled' : ''}>兌換</button></div>`).join('')}</div>
   ${S.codes.length ? `<div class="card"><b>我的兌換券</b>${S.codes.map(c => `<div style="font-size:14px">${esc(c)}</div>`).join('')}</div>` : ''}<p class="lede" style="font-size:13px">點數不可轉讓、不可換現金，有效期 12 個月。</p>`; },
-  after:() => { $$('[data-vid]').forEach(b => b.onclick = () => { S.vid = b.dataset.vid; S.prog = S.done[S.vid] ? 100 : 0; S.q = 0; S.pick = null; S.right = 0; S.page = 'video'; pushLayer(); render(); });
+  after:() => { $$('[data-vid]').forEach(b => b.onclick = () => { S.vid = b.dataset.vid; S.seen = S.seen || {}; S.prog = S.done[S.vid] || S.seen[S.vid] ? 100 : 0; S.quiz = false; S.q = 0; S.pick = null; S.right = 0; S.page = 'video'; pushLayer(); render(); });
     $$('[data-buy]').forEach(b => b.onclick = () => { const r = SHOP.find(x => x.id === b.dataset.buy); if (S.pts < r.p) return; S.pts -= r.p; S.codes.push(`${r.n}：WC-${Math.random().toString(36).slice(2, 8).toUpperCase()}`); toast('兌換成功'); render(); }); }};
 
+function vctl(){ const seen = S.prog >= 100, done = S.done[S.vid];
+  return `<div class="vbtns"><button class="btn soft" id="replay">${I('play')}${seen ? '重看一次' : '從頭播放'}</button>${seen ? `<button class="btn" id="toquiz">${done ? '再做一次測驗' : '開始測驗'}</button>` : ''}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px"><span class="lede" style="font-size:13.5px;margin:0">${done ? '這部已完成，點數已領取，可以隨時重看' : seen ? '看完了！答對 3 題 +30 點' : '看完就開放 3 題測驗'}</span>${seen ? '' : '<button class="link" id="skip" style="font-size:13px;color:var(--mute)">測試用：跳到測驗</button>'}</div>`; }
+function bindVctl(){ const vp = $('#vp');
+  const r = $('#replay'); if (r) r.onclick = () => { if (!vp) return; vp.currentTime = 0; const pr = vp.play(); if (pr && pr.catch) pr.catch(() => {}); };
+  const q = $('#toquiz'); if (q) q.onclick = () => { if (vp) vp.pause(); S.quiz = true; S.q = 0; S.pick = null; S.right = 0; S.gain = 0; render(); window.scrollTo(0, 0); };
+  const sk = $('#skip'); if (sk) sk.onclick = () => { S.prog = 100; showSeen(); }; }
+function showSeen(){ S.seen = S.seen || {}; S.seen[S.vid] = true; save(); const c = $('#vctl'); if (c){ c.innerHTML = vctl(); bindVctl(); } const pb = $('#pbar'); if (pb) pb.style.width = '100%'; }
 const VIDEO = {title:() => VIDEOS.find(x => x.id === S.vid).s, html:() => { const v = VIDEOS.find(x => x.id === S.vid);
-  if (S.prog < 100) return `<div class="vp"><video id="vp" src="videos/${v.id}.mp4?b=2" poster="videos/${v.id}.jpg" controls playsinline preload="metadata"></video></div><div class="prog"><i id="pbar" style="width:${S.prog}%"></i></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px"><span class="lede" style="font-size:13.5px;margin:0">看完就開放 3 題測驗</span><button class="link" id="skip" style="font-size:13px;color:var(--mute)">測試用：跳到測驗</button></div>`;
-  if (S.q >= 3){ const all = S.right === 3; return `<div style="text-align:center;padding:30px 0"><div style="width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:${all ? 'var(--greensoft)' : 'var(--ambersoft)'};color:${all ? 'var(--green)' : 'var(--amber)'}">${I(all ? 'check' : 'speak', 'style="width:42px;height:42px"')}</div><h2 class="hi">${all ? (S.gain ? `全對！+${S.gain} 點` : '全對！') : `答對 ${S.right}/3 題`}</h2><p class="lede">${all ? (S.gain ? '點數已存入，可以去兌換好禮。' : '這部的點數已經領過，或今天已達上限。') : '全對才有點數，明天再試試。'}</p><button class="btn" id="tolearn">回到小劇場</button></div>`; }
+  if (!S.quiz) return `<div class="vp"><video id="vp" src="videos/${v.id}.mp4?b=2" poster="videos/${v.id}.jpg" controls playsinline preload="metadata"></video></div><div class="prog"><i id="pbar" style="width:${S.prog}%"></i></div><div id="vctl">${vctl()}</div>`;
+  if (S.q >= 3){ const all = S.right === 3; return `<div style="text-align:center;padding:30px 0"><div style="width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:${all ? 'var(--greensoft)' : 'var(--ambersoft)'};color:${all ? 'var(--green)' : 'var(--amber)'}">${I(all ? 'check' : 'speak', 'style="width:42px;height:42px"')}</div><h2 class="hi">${all ? (S.gain ? `全對！+${S.gain} 點` : '全對！') : `答對 ${S.right}/3 題`}</h2><p class="lede">${all ? (S.gain ? '點數已存入，可以去兌換好禮。' : '這部的點數已經領過，或今天已達上限。') : '全對才有點數，可以重看影片再挑戰一次。'}</p><div class="vbtns" style="max-width:420px;margin:0 auto"><button class="btn soft" id="rewatch">${I('play')}再看一次影片</button><button class="btn" id="tolearn">回到小劇場</button></div></div>`; }
   const q = v.qs[S.q], done = S.pick !== null;
   return `<div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px"><b>小測驗</b><div class="dots">${[0, 1, 2].map(i => `<i class="${i <= S.q ? 'on' : ''}"></i>`).join('')}</div></div><p style="font-size:19px;font-weight:700;line-height:1.4">${q[0]}</p>
   ${q[1].map((o, j) => `<button class="ans ${done ? (j === q[2] ? 'right' : j === S.pick ? 'wrong' : '') : ''}" data-ans="${j}" ${done ? 'disabled' : ''}>${o}</button>`).join('')}
   ${done ? `<div class="card" style="background:${S.pick === q[2] ? 'var(--greensoft)' : 'var(--redsoft)'}"><b>${S.pick === q[2] ? '答對了' : '再想想'}</b>　${q[3]}</div><button class="btn" id="nextq">${S.q < 2 ? '下一題' : '看結果'}</button>` : ''}`; },
   after:() => { const v = VIDEOS.find(x => x.id === S.vid);
-    const vp = $('#vp'); if (vp){ vp.ontimeupdate = () => { if (!vp.duration) return; S.prog = Math.max(S.prog, vp.currentTime / vp.duration * 100); const pb = $('#pbar'); if (pb) pb.style.width = S.prog + '%'; if (vp.currentTime >= vp.duration - 1.2 && S.page === 'video'){ S.prog = 100; vp.ontimeupdate = null; render(); } }; vp.onended = () => { S.prog = 100; render(); }; }
-    const sk = $('#skip'); if (sk) sk.onclick = () => { S.prog = 100; render(); };
+    const vp = $('#vp'); if (vp){ vp.ontimeupdate = () => { if (!vp.duration) return; const was = S.prog >= 100; S.prog = Math.max(S.prog, vp.currentTime / vp.duration * 100); if (vp.currentTime >= vp.duration - 1.2) S.prog = 100; const pb = $('#pbar'); if (pb) pb.style.width = S.prog + '%'; if (!was && S.prog >= 100) showSeen(); }; vp.onended = () => { const was = S.prog >= 100; S.prog = 100; if (!was) showSeen(); }; }
+    bindVctl();
+    const rw = $('#rewatch'); if (rw) rw.onclick = () => { S.quiz = false; S.q = 0; S.pick = null; S.right = 0; render(); window.scrollTo(0, 0); setTimeout(() => { const p = $('#vp'); if (p){ const pr = p.play(); if (pr && pr.catch) pr.catch(() => {}); } }, 120); };
     $$('[data-ans]').forEach(b => b.onclick = () => { S.pick = +b.dataset.ans; if (S.pick === v.qs[S.q][2]) S.right++; render(); });
     const n = $('#nextq'); if (n) n.onclick = () => { S.q++; S.pick = null; S.gain = 0; if (S.q >= 3 && S.right === 3 && !S.done[v.id]){ S.gain = Math.min(30, 60 - S.today); S.done[v.id] = true; S.pts += S.gain; S.today += S.gain; tick('t4'); } render(); };
     const t = $('#tolearn'); if (t) t.onclick = () => { S.page = null; render(); }; }};
