@@ -508,7 +508,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.3';
+const BUILD = '2026-11-29.4';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -1071,7 +1071,7 @@ let BIP = null; const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent), STANDA
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; if (S.tab === 'home' && !S.page) render(false); });
 window.addEventListener('appinstalled', () => { BIP = null; S.instOff = true; save(); toast('已安裝到手機桌面'); render(false); });
 function installCard(){ if (STANDALONE || S.instOff || (!BIP && !IOS)) return '';
-  return `<div class="install"><span class="si">${I('phone')}</span><span><b>把 Whoscam 放到手機桌面</b>${BIP ? '像 App 一樣一鍵打開，收到可疑訊息馬上查' : 'Safari 點下方「分享」鍵 → 「加入主畫面」，就能像 App 一樣用'}</span>${BIP ? '<button class="btn small" id="doinstall">安裝</button>' : ''}<button class="x" id="noinstall" aria-label="不要再顯示">×</button></div>`; }
+  return `<div class="install"><span class="si">${I('phone')}</span><span><b>把 Whoscam 放到手機桌面</b>${BIP ? '一鍵打開；之後在簡訊、LINE 或相簿按「分享」→ Whoscam 就能直接檢查' : 'Safari 點下方「分享」鍵 → 「加入主畫面」，就能像 App 一樣用'}</span>${BIP ? '<button class="btn small" id="doinstall">安裝</button>' : ''}<button class="x" id="noinstall" aria-label="不要再顯示">×</button></div>`; }
 function offlineBar(){ const b = $('#offbar'); if (!b) return; const off = !navigator.onLine; b.classList.toggle('on', off);
   b.innerHTML = off ? `${I('bulb')}<span>目前沒有網路：文字訊息仍可檢查，截圖辨識和家人通知會等恢復連線</span>` : ''; }
 window.addEventListener('offline', () => { offlineBar(); toast('網路中斷了，文字檢查仍可使用'); });
@@ -1419,6 +1419,17 @@ $('#shotin').onchange = e => { const f = [...e.target.files].slice(0, 10); e.tar
 $('#morein').onchange = e => { [...e.target.files].slice(0, 6).forEach(f => S.rec.extra.push({k:'up', u:f.type.startsWith('image/') ? URL.createObjectURL(f) : '', n:f.name.slice(0, 30)})); e.target.value = ''; toast('已加入證據'); render(); };
 $('#reset').onclick = () => { if (S.timer) clearInterval(S.timer); closeSheet(); S = fresh(); greet(); render(); renderTasks(); toast('已重新開始'); };
 load(); document.documentElement.toggleAttribute('data-big', !!S.big); offlineBar(); greet(); render(); renderTasks(); checkJoin(); sync();
+// ---------- 從其他 App「分享」進來（Android 安裝後）----------
+async function takeShared(){ const q = new URLSearchParams(location.search); if (!q.has('shared') && !q.has('text')) return;
+  history.replaceState(null, '', location.pathname); let text = q.get('text') || '', files = [];
+  if (q.has('shared') && 'caches' in window){ try { const c = await caches.open('whoscam-share'); const tr = await c.match('share/text'); if (tr) text = await tr.text();
+      for (const k of await c.keys()){ if (!/share\/img\//.test(k.url)) continue; const r = await c.match(k); const b = await r.blob(); files.push(new File([b], decodeURIComponent(r.headers.get('X-Name') || 'shot.png'), {type:b.type || 'image/png'})); }
+      for (const k of await c.keys()) await c.delete(k); } catch (e) {} }
+  if (!files.length && !text.trim()) return;
+  if (S.page){ S.page = null; } S.tab = 'chat'; S.flow = null; if (S.msgs && S.msgs.some(m => m.from === 'me')) newChat(); render();
+  if (files.length){ toast('收到分享的截圖，開始檢查'); handleShots(files.slice(0, 10)); return; }
+  setTimeout(() => { const box = $('#msg'); if (!box) return; box.value = text.trim().slice(0, 4000); toast('收到分享的內容，開始檢查'); onSend(); }, 150); }
+takeShared();
 setInterval(() => { if (!document.hidden) sync(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 window.addEventListener('online', () => sync());
