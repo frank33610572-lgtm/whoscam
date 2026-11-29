@@ -250,7 +250,7 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .rv b{display:block;font-size:15.5px;margin-top:6px}.rv>span:last-child{font-size:13px;color:var(--mute)}
 .vok{position:absolute;right:8px;top:8px;background:var(--green);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:2px 8px}
 .pts{background:var(--fill);color:#fff;border-radius:22px;padding:16px 18px;margin:8px 0 4px}
-.pts .n{font:800 36px/1 ui-rounded,-apple-system,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
+.pts .n{color:#fff;font:800 36px/1 ui-rounded,-apple-system,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
 .meter{height:10px;border-radius:9px;background:#ffffff33;margin:10px 0 6px;overflow:hidden}.meter i{display:block;height:100%;background:#fff}
 .rw{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rw:first-child{border-top:0}
@@ -269,6 +269,12 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 :root[data-big] .aa{background:var(--brandsoft);border-color:var(--brand)}
 :root[data-big] .view,:root[data-big] .compose,:root[data-big] .sheet{zoom:1.15}
 .vbtns{display:flex;gap:10px;margin-top:12px}.vbtns .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.vbtns .btn svg{width:18px;height:18px}
+.offbar{display:none;align-items:center;gap:8px;padding:7px 14px;font-size:13.5px;font-weight:600;background:var(--ambersoft);color:var(--amber);border-bottom:1px solid var(--line)}
+.offbar svg{width:16px;height:16px;flex:none}.offbar.on{display:flex}
+.install{display:flex;align-items:center;gap:12px;background:var(--bg);border:1.5px dashed var(--brand);border-radius:20px;padding:12px 12px 12px 14px;margin:14px 0 4px}
+.install .si{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brandsoft);color:var(--brand);flex:none}.install .si svg{width:22px;height:22px}
+.install>span:nth-child(2){flex:1;font-size:13.5px;color:var(--mute);line-height:1.45}.install b{display:block;color:var(--ink);font-size:15.5px}
+.install .x{border:0;background:none;color:var(--mute);width:40px;height:40px;font-size:20px;flex:none}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -321,7 +327,7 @@ html:not(.demo) .tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   <div class="phone">
     <div class="screen" id="screen">
       <div class="status"><span>9:41</span><span>5G</span></div>
-      <div class="head" id="head"></div>
+      <div class="head" id="head"></div><div class="offbar" id="offbar" role="status"></div>
       <div class="view" id="view"></div>
       <div id="compose"></div>
       <nav class="tabs" id="tabs" aria-label="主選單"></nav>
@@ -501,7 +507,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.1';
+const BUILD = '2026-11-29.2';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -1017,7 +1023,7 @@ function render(bottom){
   } else {
     const cp = $('#compose'); if (cp._k){ cp.innerHTML = ''; cp._k = null; }
     const V = S.page === 'video' ? VIDEO : S.page === 'case' ? CASE : S.tab === 'home' ? HOME : S.tab === 'family' ? FAMILY : LEARN;
-    setHTML($('#head'), V === HOME ? `<div class="logo">W</div><div class="t"><b>Whoscam</b>${status}</div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><button class="badge" data-tab="learn" style="border:0;font-size:14px;padding:6px 12px;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</button>`
+    setHTML($('#head'), V === HOME ? `<div class="logo">W</div><div class="t"><b>Whoscam</b>${status}</div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><button class="badge" data-tab="learn" aria-label="我的點數，去防詐小劇場" style="border:0;font-size:14px;padding:6px 12px;min-height:40px;align-items:center;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</button>`
       : `${S.page ? `<button class="iconbtn" id="back" aria-label="返回">${I('back')}</button>` : ''}<div class="t"><b style="font-size:19px">${V.title()}</b></div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><span class="badge" style="font-size:14px;padding:4px 12px;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</span>`);
     const keepY = bottom === false && !moved ? v.scrollTop : 0;
     v._mode = 'page'; v.className = 'view pagev' + (moved ? ' fade' : ''); v.innerHTML = V.html(); V.after && V.after();
@@ -1027,6 +1033,15 @@ function render(bottom){
 }
 
 const TIPS = ['檢警不會用電話要你交錢，也不會要你把帳戶交給他們「監管」。', '投資說「保證獲利、穩賺不賠」，一定是詐騙。', 'ATM 和網路銀行都沒有「解除分期付款」的功能。', '對方要你保密、不准告訴家人，就是最危險的訊號。', '朋友換了新號碼來借錢，先打他原本的號碼確認。', '不要離開購物平台私下交易，也不要點陌生的付款連結。'];
+let BIP = null; const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent), STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; if (S.tab === 'home' && !S.page) render(false); });
+window.addEventListener('appinstalled', () => { BIP = null; S.instOff = true; save(); toast('已安裝到手機桌面'); render(false); });
+function installCard(){ if (STANDALONE || S.instOff || (!BIP && !IOS)) return '';
+  return `<div class="install"><span class="si">${I('phone')}</span><span><b>把 Whoscam 放到手機桌面</b>${BIP ? '像 App 一樣一鍵打開，收到可疑訊息馬上查' : 'Safari 點下方「分享」鍵 → 「加入主畫面」，就能像 App 一樣用'}</span>${BIP ? '<button class="btn small" id="doinstall">安裝</button>' : ''}<button class="x" id="noinstall" aria-label="不要再顯示">×</button></div>`; }
+function offlineBar(){ const b = $('#offbar'); if (!b) return; const off = !navigator.onLine; b.classList.toggle('on', off);
+  b.innerHTML = off ? `${I('bulb')}<span>目前沒有網路：文字訊息仍可檢查，截圖辨識和家人通知會等恢復連線</span>` : ''; }
+window.addEventListener('offline', () => { offlineBar(); toast('網路中斷了，文字檢查仍可使用'); });
+window.addEventListener('online', () => { offlineBar(); toast('網路已恢復'); });
 const HOME = {title:() => 'Whoscam', html:() => {
   const hr = new Date().getHours(), hi = hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安';
   const act = S.circle.filter(m => m.status === 'active'), done = Object.keys(S.done).length, r = S.result;
@@ -1037,6 +1052,7 @@ const HOME = {title:() => 'Whoscam', html:() => {
     <button class="heroL" data-act="examples" data-label="試試範例">沒有對話？試試範例</button></div>
   <button class="sosCard" data-act="sos" data-label="我可能已經被騙了"><span class="si">${I('sos')}</span><span><b>我可能已經被騙了</b><span>一步一步陪你處理，報告直接寫好送銀行</span></span>${I('chev')}</button>
   ${S.chats.length ? `<div class="sec"><h3>最近檢查</h3><button class="link" data-act="history" data-label="">全部紀錄 →</button></div><div class="card rlist">${S.chats.slice(0, 3).map(c => `<button class="ritem" data-chat="${c.id}"><i class="lv ${c.level || 'none'}"></i><span><b>${esc(c.title || '對話')}</b><span>${fmtT(c.updated || c.time)}</span></span>${I('chev')}</button>`).join('')}</div>` : ''}
+  ${installCard()}
   <div class="sec"><h3>所有功能</h3></div>
   <div class="tiles">
     <button class="tile" data-tab="chat"><span class="si">${I('chat')}</span><b>問 Whoscam</b><span>用聊天的方式問，像問朋友一樣</span></button>
@@ -1045,10 +1061,12 @@ const HOME = {title:() => 'Whoscam', html:() => {
     <a class="tile r" href="tel:165"><span class="si">${I('phone')}</span><b>撥打 165</b><span>反詐騙專線，24 小時都能打</span></a>
   </div>
   <div class="tip"><span class="si">${I('bulb')}</span><div><small>今日防詐小知識</small><p>${TIPS[S.tip % TIPS.length]}</p><button class="link" id="nexttip">換一則 →</button></div></div>`; },
-  after:() => { $('#nexttip').onclick = () => { S.tip++; render(false); }; }};
+  after:() => { $('#nexttip').onclick = () => { S.tip++; render(false); };
+    const di = $('#doinstall'); if (di) di.onclick = async () => { if (!BIP) return; BIP.prompt(); try { await BIP.userChoice; } catch (e) {} BIP = null; render(false); };
+    const ni = $('#noinstall'); if (ni) ni.onclick = () => { S.instOff = true; save(); render(false); }; }};
 // ---------- real family circle (ntfy.sh) ----------
 const NTFY = 'https://ntfy.sh', BASE = location.origin + location.pathname, DEMO = /[?&]demo/.test(location.search);
-const STORE = 'whoscam-store-v1', KEEP = ['big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
+const STORE = 'whoscam-store-v1', KEEP = ['instOff', 'big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
 function chatTitle(){ const r = S.result;
   if (S.rec) return S.rec.sent ? '已通報銀行' : S.rec.who === 'family' ? '家人求助' : '我被騙了';
   if (r) return r.type && r.type !== '一般對話' ? '疑似' + r.type.replace(/^疑似/, '') : '一般對話';
@@ -1310,7 +1328,7 @@ const FAMILY = {title:() => '家人守護圈', html:() => {
 const LEARN = {title:() => '防詐小劇場', html:() => { const nextR = SHOP.filter(r => r.p > S.pts).sort((a, b) => a.p - b.p)[0];
   return `<div class="pts"><div style="font-size:14px;opacity:.85">我的點數</div><div class="n">${S.pts}</div><div class="meter"><i style="width:${Math.min(100, S.today / 60 * 100)}%"></i></div><div style="font-size:13.5px;opacity:.9">今天 ${S.today}/60 點 · ${nextR ? `再 ${nextR.p - S.pts} 點可換${esc(nextR.n)}` : '可以兌換所有好禮了'}</div></div>
   <div class="sec"><h3>60 秒看懂一種詐騙</h3><span class="lede" style="margin:0;font-size:13.5px">看完答對 +30 點</span></div>
-  <div class="reel">${VIDEOS.map(v => `<button class="rv" data-vid="${v.id}"><img src="videos/${v.id}.jpg" alt=""><span class="play">${I('play')}</span>${S.done[v.id] ? '<span class="vok">已完成</span>' : ''}<b>${v.t}</b><span>${v.s}</span></button>`).join('')}</div>
+  <div class="reel">${VIDEOS.map(v => `<button class="rv" data-vid="${v.id}"><img src="videos/${v.id}.jpg" alt="" loading="lazy" decoding="async"><span class="play">${I('play')}</span>${S.done[v.id] ? '<span class="vok">已完成</span>' : ''}<b>${v.t}</b><span>${v.s}</span></button>`).join('')}</div>
   <div class="sec"><h3>兌換好禮</h3><span class="lede" style="margin:0;font-size:13.5px">示範商家</span></div>
   <div class="card" style="padding-top:2px;padding-bottom:2px">${SHOP.map(r => `<div class="rw"><span><b>${r.n}</b><span>${r.p} 點</span></span><button class="btn soft small" data-buy="${r.id}" ${S.pts < r.p ? 'disabled' : ''}>兌換</button></div>`).join('')}</div>
   ${S.codes.length ? `<div class="card"><b>我的兌換券</b>${S.codes.map(c => `<div style="font-size:14px">${esc(c)}</div>`).join('')}</div>` : ''}<p class="lede" style="font-size:13px">點數不可轉讓、不可換現金，有效期 12 個月。</p>`; },
@@ -1366,7 +1384,7 @@ window.addEventListener('popstate', () => {
 $('#shotin').onchange = e => { const f = [...e.target.files].slice(0, 10); e.target.value = ''; if (f.length){ S.tab = 'chat'; S.flow = null; handleShots(f); } };
 $('#morein').onchange = e => { [...e.target.files].slice(0, 6).forEach(f => S.rec.extra.push({k:'up', u:f.type.startsWith('image/') ? URL.createObjectURL(f) : '', n:f.name.slice(0, 30)})); e.target.value = ''; toast('已加入證據'); render(); };
 $('#reset').onclick = () => { if (S.timer) clearInterval(S.timer); closeSheet(); S = fresh(); greet(); render(); renderTasks(); toast('已重新開始'); };
-load(); document.documentElement.toggleAttribute('data-big', !!S.big); greet(); render(); renderTasks(); checkJoin(); sync();
+load(); document.documentElement.toggleAttribute('data-big', !!S.big); offlineBar(); greet(); render(); renderTasks(); checkJoin(); sync();
 setInterval(() => { if (!document.hidden) sync(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 window.addEventListener('online', () => sync());
