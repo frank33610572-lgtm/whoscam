@@ -275,6 +275,7 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .install .si{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brandsoft);color:var(--brand);flex:none}.install .si svg{width:22px;height:22px}
 .install>span:nth-child(2){flex:1;font-size:13.5px;color:var(--mute);line-height:1.45}.install b{display:block;color:var(--ink);font-size:15.5px}
 .install .x{border:0;background:none;color:var(--mute);width:40px;height:40px;font-size:20px;flex:none}
+.tips2{margin:10px 0 2px;padding-left:20px;font-size:15px;line-height:1.55}.tips2 li{margin:2px 0}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -392,7 +393,7 @@ const RULES = [
  {k:'pressure', name:'限時壓力', tip:'催你立刻決定，讓你沒時間查證', w:2, re:/(今天|今晚|今日|馬上|立即|立刻|名額|最後\s*\d*\s*(個|張|天|名)|限時|\d+\s*分鐘內|\d+\s*小時內|\d{1,2}[:：]\d{2}\s*前|前入金|來不及|否則|下午前|晚上前|逾期|滯納金|暫停服務|停權|停卡|失效|即將(被)?(凍結|停用|註銷))/},
  {k:'secrecy', name:'要你保密', tip:'不讓你問家人或銀行，是最危險的訊號', w:3, re:/(不要跟|不可以告訴|不能告訴|別告訴|保密|偵查不公開|不要說|就說是|不要讓.{0,6}知道|不要跟店員說)/},
  {k:'money', name:'牽涉金錢', tip:'只要牽涉匯款、轉帳、付費或帳戶，就要先確認對方身分', w:2, re:/(匯款|轉帳|轉我|轉給|入金|先匯|匯\s*\d|帳戶|帳號|網銀|ATM|虛擬貨幣|USDT|訂金|付款|支付|付錢|給錢|匯錢|轉錢|運費|繳納|繳費|監管|一筆轉|借我|借錢|代墊|墊了|幫你付|付了|還我|還你|現金|提領|領錢|面交|戶名|(?<!(沒有|免|無|不收))手續費|保證金|公證金)/i},
- {k:'profit', name:'保證獲利', tip:'合法投資一定有風險，不會穩賺不賠', w:3, re:/(保證獲利|穩賺|不賠|保本|零風險|高獲利|月賺|日賺|跟單|帶單|內部數據|內線|飆股|賺了\s*\d+\s*%)/},
+ {k:'profit', name:'保證獲利', tip:'合法投資一定有風險，不會穩賺不賠', w:3, re:/(保證獲利|穩賺|不賠|保本|零風險|高獲利|月賺|日賺|跟單|帶單|內部數據|內線|飆股|賺了\s*\d+\s*%|帶(我|你|妳)(一起)?(投資|操作|買幣|進場|賺)|投資(老師|導師|助理))/},
  {k:'withdraw', name:'出金要先繳錢', tip:'要領回獲利卻要先繳稅金、保證金，是假平台', w:4, re:/((出金|提領|領出來|提現).{0,12}(先繳|保證金|稅|手續費|解凍)|(解凍|保證金).{0,8}(才能|才可以).{0,4}(出金|提領|領))/},
  {k:'authority', name:'假冒公權力', tip:'檢警不會在電話裡要你交錢或交卡', w:3, re:/(檢察官|地檢署|法院|警官|刑事局|洗錢|拘提|通緝|傳票|監管(你的)?(帳戶|資產)|身分證.{0,4}(被|遭)?冒用|健保卡.{0,4}(被|遭)?冒用|轉接.{0,4}(警察|檢察)|公證金|(視訊|線上).{0,4}(筆錄|偵訊)|做筆錄|書記官|定時回報|(醫院|診所|藥局).{0,14}(冒用|管制藥品|盜領|領藥))/},
  {k:'imperson', name:'裝熟／假冒熟人', tip:'自稱熟人、換了新號碼，突然要錢、要你代墊或要驗證碼', w:3, re:/(老朋友|老同學|換.{0,3}(號碼|手機|LINE)|新(號碼|帳號|的LINE)|猜猜我是誰|你猜我是誰|還記得我嗎|是我啦|我是你的?(同學|朋友|姪子|外甥|學長|學姊|表哥|表姊)|手機(壞|掉|摔壞)了|周轉|在忙嗎|幫我(先)?(付|墊|買|代購))/i},
@@ -507,7 +508,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.2';
+const BUILD = '2026-11-29.3';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -608,6 +609,29 @@ async function localOCR(files, progress){
 (async () => { if (!(window.claude && window.claude.use)){ TTS = webTTS(); DICT = webDict(); return; } try { if (window.claude && window.claude.use){ [SAMPLE, TTS, DICT] = await Promise.all([window.claude.use('sample'), window.claude.use('tts'), window.claude.use('dictation')]); render(); } } catch (e) {} })();
 
 // ---------- analysis ----------
+const CC = {'855':'柬埔寨', '95':'緬甸', '856':'寮國', '63':'菲律賓', '60':'馬來西亞', '66':'泰國', '84':'越南', '86':'中國', '852':'香港', '853':'澳門', '62':'印尼', '81':'日本', '82':'韓國', '65':'新加坡', '971':'阿聯（杜拜）', '44':'英國', '61':'澳洲', '7':'俄羅斯', '1':'美國或加拿大'};
+const OFFNUM = {'165':'165 反詐騙專線', '110':'110 報案專線', '119':'119 消防救護', '113':'113 保護專線', '1999':'市民服務專線'};
+function phoneInfo(raw){
+  const m = raw.match(/(\+\s?\d[\d\s-]{6,16}\d|(?<![\d.])00\d[\d\s-]{7,16}\d|(?<![\d.])0\d[\d\s-]{6,12}\d(?![\d.])|(?<![\d.])(165|110|119|113|1999)(?![\d.]))/); if (!m) return null;
+  const num = m[0].trim(), d = num.replace(/[^\d+]/g, '');
+  if (OFFNUM[d]) return {num, kind:'official', label:OFFNUM[d]};
+  if (d.startsWith('+886') || d.startsWith('00886')) return {num, kind:'tw886', label:'顯示 +886 的來電'};
+  if (d.startsWith('+') || d.startsWith('00')){ const x = d.replace(/^\+|^00/, ''); const cc = ['3', '2', '1'].map(n => x.slice(0, +n)).find(c => CC[c]); return {num, kind:'intl', country:cc ? CC[cc] : '國外', label:`境外來電（${cc ? CC[cc] : '國外'}）`}; }
+  if (/^080[09]/.test(d)) return {num, kind:'free', label:'免付費電話'};
+  if (/^09\d{8}$/.test(d)) return {num, kind:'mobile', label:'台灣手機號碼'};
+  if (/^0\d{7,9}$/.test(d)) return {num, kind:'land', label:'台灣市話'};
+  return null;
+}
+function numberOnly(raw, num){ return raw.replace(num, '').replace(/(這個|那個|這支|號碼|電話|手機|是誰|誰打|打給我|打來|一直|來電|未接|剛剛|剛才|請問|安全嗎|可以接嗎|要接嗎|能接嗎|是不是|詐騙|嗎|呢|的|嗎|[？?，,。.！!：:\s])/g, '').length <= 4; }
+function phoneVerdict(r, ph){
+  const ask = ['可以用 Whoscall 或 165 打詐儀錶板查這個號碼', '把對方說的話貼給我，我幫你判斷'];
+  if (ph.kind === 'intl'){ Object.assign(r, {level:'mid', type:ph.label, why:`這是從${ph.country}打來的國際電話。如果你在${ph.country}沒有認識的人或往來的公司，就很可能是詐騙，常假冒檢警、銀行、客服或投資老師。`, check:['不認識就不要接，也不要回撥', '對方自稱機關或銀行，掛掉後自己查官方電話回撥', ...ask]}); r.names = [...new Set([...r.names, '境外或偽造來電'])]; }
+  else if (ph.kind === 'tw886') Object.assign(r, {level:'mid', type:'顯示 +886 的陌生來電', why:'國內打來的電話通常不會顯示 +886。陌生來電顯示 +886，多半是從國外打來、偽裝成台灣號碼，常假冒機關或銀行。', check:['不認識就不要接，也不要回撥', '對方自稱機關或銀行，掛掉後自己查官方電話回撥', ...ask]});
+  else if (ph.kind === 'official') Object.assign(r, {type:'官方專線', why:`這是${ph.label}。要注意：165 只接受民眾打進去諮詢或報案，不會主動打給你要你轉帳、監管帳戶或加 LINE；接到這種「165」來電一定是詐騙。`, check:['有疑問就自己撥打這支專線', '不要相信來電轉接到 165 或檢警']});
+  else if (ph.kind === 'free') Object.assign(r, {type:'免付費電話', why:'0800 是公司常用的免付費客服電話。但詐騙訊息也可能放假的 0800 號碼，先到官網核對號碼是不是一樣再撥。', check:['到官網或卡片背面核對客服電話', ...ask]});
+  else Object.assign(r, {type:ph.label, why:'光看號碼沒辦法判斷是不是詐騙，重點是對方說了什麼：要你轉帳、給驗證碼、加 LINE、保密或催你快一點，就是詐騙。', check:['不認識的號碼可以先不接，請對方留言', ...ask]});
+  r.phoneOnly = true; return r;
+}
 function analyse(raw){
   const out = []; let day = ''; const found = {}, first = {};
   raw.split(/\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
@@ -657,7 +681,14 @@ function analyse(raw){
   if (!T && f('money')) T = ['money', '需要先確認的金錢往來', '這段內容牽涉到錢。就算是認識的人，也要先用原本的電話確認是本人，再決定要不要給。', ['打對方原本的電話確認是本人', '不要因為對方催就先轉', '帳戶戶名和本人不同時要特別小心']];
   const type = level === 'low' ? '一般對話' : T ? T[1] : '可疑對話';
   const why = level === 'low' ? (names.length ? '有提到錢，但沒有催促、保密或其他詐騙手法，像一般對話。' : '沒有發現常見的詐騙訊號。') : T ? (level === 'mid' ? '不一定是詐騙，但有可疑之處：' : '') + T[2] : '有多個可疑的地方，先停下來用官方管道查證。';
-  return {level, found, first, names, why, type, links, big:big || '', check:level === 'low' ? [] : T ? T[3] : ['先不要付款', '打 165 諮詢'], lines:out, ai:false, score};
+  const res = {level, found, first, names, why, type, links, big:big || '', check:level === 'low' ? [] : T ? T[3] : ['先不要付款', '打 165 諮詢'], lines:out, ai:false, score};
+  const ph = phoneInfo(raw); if (ph){ res.phone = ph; if (numberOnly(raw, ph.num)) phoneVerdict(res, ph); }
+  const bare = raw.trim();
+  if (!res.phoneOnly && /^(LINE\s*(ID)?\s*[：:]?\s*)?@?[a-z0-9_.-]{4,20}$/i.test(bare) && !/^https?:/i.test(bare) && !/^\d+$/.test(bare) && res.level === 'low')
+    Object.assign(res, {type:'LINE 帳號', why:'光看 LINE ID 無法判斷。陌生人主動給 ID 要你加，多半是想把你帶離平台；可以先到 165 打詐儀錶板查這個 ID 有沒有被檢舉。', check:['到 165 打詐儀錶板查這個 LINE ID', '不要加陌生人給的客服、老師或專員 LINE', '把對方傳的訊息貼給我，我幫你判斷'], idOnly:true});
+  if (links.length === 1 && links[0].official && bare.replace(links[0].url, '').replace(/[\s，。？?]|這個|網址|安全嗎|可以點嗎|是真的嗎|嗎/g, '').length <= 2)
+    Object.assign(res, {type:'官方網址', why:`「${links[0].host}」是官方網址。不過簡訊裡的網址可能用很像的字母偽裝（例如 0 和 o），最安全的做法還是自己打開官方 App。`, check:['自己打開官方 App 或手動輸入網址', '要你輸入信用卡或驗證碼時再確認一次網址']});
+  return res;
 }
 function facts(r){
   const all = r.lines.filter(l => l.who !== undefined), them = all.filter(l => l.who !== '我'), base = them.length ? them : all, txt = base.map(l => l.text).join('\n'), F = [];
@@ -669,6 +700,7 @@ function facts(r){
   const amts = [...new Set((txt.match(/\d[\d,]*(?:\.\d+)?\s*(?:萬|千|元|塊)|[一二三四五六七八九十兩百千]+萬|NT\$?\s?\d[\d,]*/g) || []).map(s => s.replace(/\s/g, '')))]; if (amts.length) F.push(['金額', amts.slice(0, 3).join('、')]);
   const dl = txt.match(/(\d+\s*分鐘內|\d{1,2}\s*點前|今[天晚][^，。！？\n]{0,5}前|[上下]午前|晚上前|馬上|立刻|現在就)/) || txt.match(/(今天|今晚)/); if (dl) F.push(['期限', dl[0]]);
   const ac = (r.lines.map(l => l.text || '').join(' ').match(/\d{3}-\*{4}-\*{4}-\d{2,4}/) || [])[0]; if (ac) F.push(['帳號', ac]);
+  if (r.phone && (r.phoneOnly || ['intl', 'tw886'].includes(r.phone.kind))) F.push(['電話', `${r.phone.num}（${r.phone.kind === 'intl' ? r.phone.country + '，境外來電' : r.phone.label}）`]);
   const sus = (r.links || []).filter(x => !x.official); if (sus.length) F.push(['網址', sus.map(x => x.host).slice(0, 2).join('、') + (r.found.fakeurl ? '（假冒官方）' : '（可疑，不要點）')]);
   return F;
 }
@@ -719,6 +751,7 @@ async function analyseText(text, scen, label, shots, noEcho, src, o){
   S.flow = null; if (o && o.echo) me({kind:'conv', label:'', text:o.echo}); else if (!noEcho){ if (shots && shots.length) me({kind:'img', urls:shots}); else me({kind:'conv', label, text}); }
   typing(); const t0 = Date.now(); let r;
   if (scen) r = analyse(maskText(text)); else { try { r = await aiAnalyse(maskText(text)); } catch (e) { r = analyse(maskText(text)); r.aiFail = true; } }
+  { const ph = phoneInfo(text); if (ph && !r.phoneOnly && numberOnly(text, ph.num)){ r.phone = ph; phoneVerdict(r, ph); } } // 號碼被遮罩前先辨識
   r.text = text; r.scen = scen; r.src = src || (scen ? 'example' : 'paste'); r.facts = facts(r); r.prev = o ? o.prev : null; r.merged = !!(o && o.echo); S.result = r; await wait(Math.max(0, 650 - (Date.now() - t0)));
   untype(); bot({kind:'result', r});
   const list = r.level === 'low' ? [{t:'再檢查另一段', a:'shot', ic:'img'}, {t:'為什麼這樣判斷？', a:'why'}] :
@@ -960,10 +993,11 @@ function msgHTML(m, i){
   else if (m.kind === 'img') body = m.urls.length ? `<div class="bub img"><div class="imgs">${m.urls.map(u => `<img src="${u}" alt="截圖">`).join('')}</div></div>` : `<div class="bub"><p>${I('img', 'style="width:18px;height:18px;vertical-align:-3px"')} ${m.n || 1} 張截圖</p></div>`;
   else if (m.kind === 'conv'){ const ls = m.text.split('\n').filter(Boolean).slice(0, 5); body = `<div class="bub">${m.label ? `<p>${esc(m.label)}</p>` : ''}<div class="mini">${ls.map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`; }
   else if (m.kind === 'result'){ const r = m.r, L = LV[r.level];
-    body = `<div class="res ${r.level}"><div class="top">${tl(L.on)}<div><h3>${L.n}<br>${L.a}</h3></div></div><div class="body">${r.type && r.type !== '一般對話' ? `<span class="type">這可能是${esc(r.type)}。</span>` : ''}${esc(r.why)}
+    body = `<div class="res ${r.level}"><div class="top">${tl(L.on)}<div><h3>${L.n}<br>${L.a}</h3></div></div><div class="body">${r.type && r.type !== '一般對話' ? `<span class="type">${r.phoneOnly || r.idOnly || r.type === '官方網址' ? '這是' : '這可能是'}${esc(r.type)}。</span>` : ''}${esc(r.why)}
       ${r.merged ? `<div class="mnote">${I('clock')}和前面的對話一起判斷${r.prev && r.prev !== r.level ? `：風險從「${LV[r.prev].n}」變成「${LV[r.level].n}」` : ''}</div>` : ''}
       ${r.level !== 'low' ? (() => { const st = stageOf(r); return st.top >= 0 ? `<div class="stage"><small>詐騙進行到哪一步</small><div class="sbar">${STAGES.map((s, i) => `<span class="${st.on[i] ? 'on' : ''} ${i === st.top ? 'cur' : ''}"><i></i>${s[0]}</span>`).join('')}</div><p>${STAGE_TIP[st.top]}</p></div>` : ''; })() : ''}
       ${r.facts && r.facts.length ? `<div class="facts">${r.facts.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+      ${(r.phoneOnly || r.idOnly || r.type === '官方網址') && r.check.length ? `<ul class="tips2">${r.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${r.names.length ? `<div class="tags">${r.names.map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>` : ''}<div style="margin-top:8px"><span class="badge ${r.ai ? '' : 'm'}">${r.ai ? 'Claude AI 分析' : !SAMPLE ? '防詐規則判斷' : r.aiFail ? '規則版（AI 暫時無法使用）' : '規則版（範例）'}</span></div></div>
       ${r.level === 'low' ? '' : `<div class="btns"><button class="btn red" data-act="call" data-label="打電話查證">${I('phone')}先別付款，打電話查證</button></div>`}</div>`; }
   else if (m.kind === 'why'){ const r = m.r, hits = RULES.filter(x => r.found[x.k]);
