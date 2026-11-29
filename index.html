@@ -281,6 +281,11 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .dqm{white-space:pre-wrap;background:var(--sub);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;line-height:1.5}
 .dqq{margin:10px 0 0;font-weight:700}.dq .vbtns{margin-top:8px}
 .dqr{margin:10px 0 8px;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.5}.dqr>b:first-child{margin-right:6px}.dqr.ok{background:var(--greensoft)}.dqr.no{background:var(--redsoft)}.dqr .tags{margin-top:6px}
+.gold{background:var(--bg);border:1.5px solid var(--red);border-radius:18px;padding:12px 12px 6px;max-width:100%}
+.gh{display:flex;align-items:center;gap:6px;color:var(--red);margin-bottom:6px}.gh svg{width:18px;height:18px}.gh b{flex:1;font-size:16px}.gh span{font-size:13px;font-weight:800}
+.gi{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.gi>span{flex:1;font-size:13.5px;color:var(--mute);line-height:1.45}.gi b{display:block;color:var(--ink);font-size:15px}
+.gi.ok b{text-decoration:line-through;color:var(--mute)}.gi .btn{flex:none;display:flex;align-items:center;gap:4px;min-height:40px}.gi .btn svg{width:16px;height:16px}
+.gtick{flex:none;width:34px;height:34px;margin:3px 0;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;padding:0}.gtick svg{width:16px;height:16px;stroke-width:3}.gi.ok .gtick{background:var(--green);border-color:var(--green)}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -431,6 +436,7 @@ const RULES = [
  {k:'pointsexp', name:'點數到期快兌換', tip:'「點數即將到期、活動回饋已通過審核」是釣魚簡訊最常用的開頭，點進去會騙信用卡和驗證碼', w:3, re:/((點數|積分|紅利|里程|回饋金|購物金).{0,12}(即將|快要|將於|今日|今天|本月|月底)?.{0,6}(到期|過期|失效|作廢|清零)|(點數|積分|紅利|購物金).{0,8}(兌換|領取).{0,6}(家電|禮券|商品|好禮)|回饋.{0,6}資格.{0,8}(通過|審核)|(合併|整併).{0,10}(點數|積分))/},
  {k:'malapp', name:'叫你下載或安裝 App', tip:'簡訊叫你下載「安全更新」或安裝 App，常是惡意程式，會偷看你的簡訊驗證碼', w:4, re:/((下載|安裝|更新|點擊).{0,10}(APK|\.apk|安全(更新|元件|憑證|防護)|資安更新|防護(App|APP|程式)|驗證(App|APP)|憑證)|\.apk\b)/i},
  {k:'travel', name:'入境卡或簽證網站', tip:'假的入境卡、簽證網站會收高額手續費、騙護照和信用卡，要從官方網站申請', w:2, re:/(TDAC|ESTA|\bETA\b|入境卡|電子簽證|簽證.{0,6}(申請|代辦)|入境(申報|登記))/i},
+ {k:'recover', name:'說能幫你追回被騙的錢', tip:'被騙後說能「保證追回款項」的律師、駭客或追款公司，是二次詐騙；追回款項要找警察和銀行，不用先付錢', w:5, re:/((幫你|幫妳|協助|保證|包|可以|專業).{0,6}(追回|拿回|討回|要回|追討).{0,10}(款項|被騙|損失|資金|的錢|金額)|追(款|贓|回)(公司|律師|團隊|專家|服務)|(駭客|黑客|技術).{0,8}(追回|找回|凍結對方)|(追回|退回).{0,10}(手續費|服務費|保證金|稅金).{0,6}(先|要))/},
  {k:'romance', name:'網友談感情又談錢', tip:'沒見過面的網友噓寒問暖後談投資，是假交友詐騙', w:1, re:/(寶貝|親愛的(?!(會員|用戶|客戶|顧客|貴賓|家長|旅客|朋友們|鄉親))|老婆|老公|想你|愛你)/},
 ];
 const CALM = /(不急|有空再)/;
@@ -475,6 +481,7 @@ const TYPES = [
  ['card', '騙取帳戶（人頭帳戶）', '交出提款卡、存摺或密碼，帳戶會被拿去詐騙洗錢，你也可能被起訴。', ['不要寄出或交出任何卡片、存摺', '已經寄出的話，馬上打給銀行掛失', '打 165 報案']],
  ['ship', '叫你寄卡片或現金', '詐騙集團會用「驗證金流、處理凍結資產」等理由，叫你把金融卡、密碼或現金裝箱用超商店到店寄出。正當單位絕對不會這樣要求。', ['馬上停止寄送，已寄出就打給物流和銀行', '打 165 或 110 報案', '提款卡已寄出的話，立刻向銀行掛失']],
  ['bindpay', '金融接管（綁卡、換新手機）', '要你把信用卡感應綁定、綁電子支付或買新手機裝 App，對方就能直接盜刷，還會攔截銀行打給你的確認電話。', ['不要綁定、不要安裝對方給的 App', '已經綁定的話，馬上打給每一家發卡銀行停卡', '用另一支電話打 165']],
+ ['recover', '二次詐騙（假追款）', '被騙過的人常被盯上：假律師、假駭客或「追款公司」說能幫你拿回錢，先收手續費，結果又被騙一次。', ['不要付任何手續費或保證金', '追回款項找警察和你的銀行，不用付錢', '把對方的聯絡方式交給 165']],
  ['adult', '色情應召詐騙', '色情應召不合法，也是詐騙熱門手法：先收保證金或會員費，再用各種名目一直要錢，甚至威脅你。', ['不要付任何保證金或點數', '封鎖對方，不要提供住址或工作資訊', '被威脅的話保留證據，打 165 或 110']],
  ['unfreeze', '一直要你補錢（解凍金）', '先收一筆，再用「認證失敗、帳戶凍結、要補解凍金」一直要錢，付多少都拿不回來。', ['不要再付任何一筆錢', '保留對話和匯款紀錄', '打 165 報案，越早越有機會攔下']],
  ['malapp', '惡意 App（假安全更新）', '叫你下載「安全更新」或安裝 App，裝了之後對方就能偷看你的簡訊驗證碼、盜用帳戶。政府和銀行不會用簡訊叫你裝 App。', ['不要下載、不要安裝', '已經安裝的話，先關網路，再找人幫忙移除並改密碼', '打給銀行說明，必要時停卡']],
@@ -513,7 +520,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.5';
+const BUILD = '2026-11-29.6';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -671,9 +678,9 @@ function analyse(raw){
   if (f('link') && /(\d{1,3}\s*元)/.test(raw) && (f('bill') || f('pressure'))) score += 1; // 小金額＋連結＋催時效
   const big = (raw.match(/\d+(\.\d+)?\s*萬|[一二三四五六七八九十兩百]+萬|\d{5,}\s*元|\d{2,3},\d{3}/) || [])[0];
   if (big && f('money')) score += 1;
-  const strong = ['malapp', 'pointsexp', 'travel', 'ship', 'bindpay', 'task', 'boss', 'rent', 'lovemoney', 'adult', 'unfreeze', 'extort', 'telecom', 'fake165', 'group', 'fakeurl', 'shorturl', 'foreign', 'platform', 'secrecy', 'profit', 'withdraw', 'authority', 'imperson', 'otp', 'card', 'remote', 'points', 'loan', 'cs', 'link', 'bill', 'freebie', 'job'];
+  const strong = ['recover', 'malapp', 'pointsexp', 'travel', 'ship', 'bindpay', 'task', 'boss', 'rent', 'lovemoney', 'adult', 'unfreeze', 'extort', 'telecom', 'fake165', 'group', 'fakeurl', 'shorturl', 'foreign', 'platform', 'secrecy', 'profit', 'withdraw', 'authority', 'imperson', 'otp', 'card', 'remote', 'points', 'loan', 'cs', 'link', 'bill', 'freebie', 'job'];
   if (f('bill') && !f('link') && !f('money') && !f('pressure')) score = Math.min(score, 2);
-  if (['otp', 'card', 'remote', 'withdraw', 'points', 'extort', 'fake165', 'unfreeze', 'fakeurl', 'ship', 'bindpay', 'malapp'].some(f)) score = Math.max(score, 6);
+  if (['otp', 'card', 'remote', 'withdraw', 'points', 'extort', 'fake165', 'unfreeze', 'fakeurl', 'ship', 'bindpay', 'malapp', 'recover'].some(f)) score = Math.max(score, 6);
   if (f('money') || f('link')) score = Math.max(score, 3); // 只要牽涉金錢或陌生連結，至少要提高警覺
   if (f('authority') && (f('money') || f('secrecy') || f('card'))) score = Math.max(score, 6);
   if (f('authority') && /(冒用|盜領)/.test(raw) && /(轉接|筆錄|警察|檢察|書記官)/.test(raw)) score = Math.max(score, 6);
@@ -884,6 +891,11 @@ Whoscam 檢查：${LV[S.result.level].n}；類型：${S.result.type}；說明：
 對話：
 ${conv}`, {modelTier:'default'});
     const t = String(out.text || '').trim(); if (t.length > 40){ R.report = t.slice(0, 1600); R.by = 'ai'; } } catch (e) {} }
+const GOLD = [['打 165 或 110 報案', '說明什麼時候、轉了多少、轉到哪個帳戶。警方會通報銀行，把對方帳戶設成警示帳戶。', 'tel:165', '打 165'],
+  ['打給你轉出錢的銀行', '撥卡片背面或官網上的客服電話（不要用對方給的），說明被騙，請銀行協助止付、退匯。', '', ''],
+  ['到派出所做筆錄', '帶匯款單、轉帳截圖和對話紀錄。電話或網路通報後，還要到派出所做筆錄才算正式報案。', '', ''],
+  ['不要再付任何錢', '說能「幫你追回款項」的律師、駭客或追款公司，也是詐騙。不要在通話中按 165，要掛掉再自己撥。', '', ''],
+  ['改密碼、停用卡片', '給過帳密、驗證碼或卡片的話，馬上改網銀密碼，打給銀行停卡。', '', '']];
 function startSOS(){ S.rec = {who:'self', amount:0, extra:[], report:'', by:'', t0:Date.now(), sent:false, status:0, bank:'', note:''}; S.flow = 'paidq';
   bot({kind:'text', text:['別慌，我陪你一步一步處理。', '錢已經轉出去了嗎？']});
   chips([{t:'已經轉了，或給了帳密', a:'r_yes', red:true}, {t:'還沒轉', a:'r_no'}, {t:'我是擔心家人', a:'r_fam'}]); render(); }
@@ -938,7 +950,7 @@ async function act(a){
   if (a === 'paid' || a === 'sos'){ tick1(); startSOS(); return; }
   if (a === 'r_no'){ bot({kind:'text', text:['很好，先不要轉！', '把對話傳給我，我幫你看是不是詐騙；或直接打電話查證。']}); chips([{t:'傳截圖給我', a:'shot', main:true, ic:'img'}, {t:'怎麼打電話查證？', a:'call', ic:'phone'}]); S.flow = null; render(true); return; }
   if (a === 'r_fam'){ S.rec.who = 'family'; S.flow = 'note'; bot({kind:'text', text:['用一句話告訴我，你觀察到家人怎麼了？', '例如：媽媽一直講投資老師，說要去解定存。']}); render(true); setTimeout(() => $('#msg') && $('#msg').focus(), 200); return; }
-  if (a === 'r_yes'){ S.flow = 'amount'; bot({kind:'text', text:['大約轉了多少？']}); chips([{t:'1 萬以下', a:'amt:5000'}, {t:'1–5 萬', a:'amt:30000'}, {t:'5–10 萬', a:'amt:80000'}, {t:'10 萬以上', a:'amt:100000'}, {t:'自己輸入', a:'amt:custom', dim:true}]); render(true); return; }
+  if (a === 'r_yes'){ S.flow = 'amount'; S.rec.gold = []; bot({kind:'text', text:['先做這幾件事，越快越好：被騙後 48 小時內是追回款項的關鍵。']}); bot({kind:'golden'}); bot({kind:'text', text:['我同時幫你寫給銀行的報告。大約轉了多少？']}); chips([{t:'1 萬以下', a:'amt:5000'}, {t:'1–5 萬', a:'amt:30000'}, {t:'5–10 萬', a:'amt:80000'}, {t:'10 萬以上', a:'amt:100000'}, {t:'自己輸入', a:'amt:custom', dim:true}]); render(true); return; }
   if (a.startsWith('amt:')){ if (a === 'amt:custom'){ bot({kind:'text', text:['在下面輸入金額就好，例如 50000。']}); render(true); setTimeout(() => $('#msg') && $('#msg').focus(), 200); return; } S.rec.amount = +a.slice(4); await makeReport(); return; }
   if (a === 'r_bank'){ bankSheet(); return; }
   if (a === 'r_other'){ copyText(S.rec.report); bot({kind:'text', text:['報告已複製。現在請打電話給你的銀行，把報告內容告訴客服，或貼到銀行 App 的客服對話。']}); bot({kind:'call'}); chips([{t:'完成', a:'done'}]); render(true); return; }
@@ -1012,6 +1024,8 @@ function msgHTML(m, i){
     body = `<div class="bub guide ${it.urgent ? 'urgent' : ''}"><p class="gt">${I(it.urgent ? 'sos' : 'shield')}${esc(it.title)}</p>${ol}</div>`; }
   else if (m.kind === 'reply'){ const R = replyFor(m.r);
     body = R.no ? `<div class="bub"><p><b>建議不要回</b></p><p>${esc(R.why)}</p></div>` : `<div class="bub"><p><b>可以這樣回：</b></p><div class="quote">${esc(R.text)}</div><button class="chip" data-copy="${esc(R.text)}" style="margin-top:8px">${I('copy')}複製這句</button><p style="font-size:14px;color:var(--mute)">${esc(R.tip)}</p></div>`; }
+  else if (m.kind === 'golden'){ const d = (S.rec && S.rec.gold) || [], n = d.filter(Boolean).length;
+    body = `<div class="gold"><div class="gh">${I('clock')}<b>黃金 48 小時待辦</b><span>${n}/${GOLD.length}</span></div>${GOLD.map((g, i) => `<div class="gi ${d[i] ? 'ok' : ''}"><button class="gtick" data-gold="${i}" aria-pressed="${!!d[i]}" aria-label="${d[i] ? '取消完成' : '標記完成'}：${g[0]}">${d[i] ? I('check') : ''}</button><span><b>${g[0]}</b><span>${g[1]}</span></span>${g[2] ? `<a class="btn small red" href="${g[2]}">${I('phone')}${g[3]}</a>` : ''}</div>`).join('')}</div>`; }
   else if (m.kind === 'call') body = `<div class="bub"><p><b>用你自己查到的電話查證，不要用對方給的。</b></p><div class="numcard"><div><span>你的往來銀行</span><b>銀行官網的客服</b></div><div><span>說是家人朋友</span><b>打他原本的號碼</b></div></div><a class="btn red" href="tel:165">${I('phone')}撥打 165 反詐騙專線</a></div>`;
   else if (m.kind === 'report'){ const R = m.rec || S.rec, att = attachList();
     body = `<div class="rep"><h4>${R.who === 'family' ? '關懷通報' : '疑似詐騙通報'}<span class="badge ${R.by === 'ai' ? '' : 'm'}">${R.by === 'ai' ? 'Claude 撰寫' : R.by === 'user' ? '已修改' : '自動帶入'}</span></h4><pre>${esc(R.report)}</pre>
@@ -1418,6 +1432,7 @@ function renderTasks(){ $('#tasks').innerHTML = TASKS.map(t => `<div class="task
 
 document.addEventListener('click', e => {
   if (e.target.closest('[data-aa]')){ S.big = !S.big; document.documentElement.toggleAttribute('data-big', S.big); save(); render(); toast(S.big ? '已放大字體，再按一次改回來' : '已改回一般字體'); return; }
+  const gd = e.target.closest('[data-gold]'); if (gd && S.rec){ const i = +gd.dataset.gold; S.rec.gold = S.rec.gold || []; S.rec.gold[i] = !S.rec.gold[i]; render(false); if (S.rec.gold.filter(Boolean).length === GOLD.length) toast('都完成了，辛苦了。之後有進度再回來找我'); return; }
   const t = e.target.closest('[data-tab]'); if (t){ if (S.tab === 'home' && t.dataset.tab !== 'home') pushLayer(); S.tab = t.dataset.tab; S.page = null; render(); return; }
   if (e.target.closest('#menubtn')){ openDrawer(); return; }
   if (e.target.closest('#back')){ if (S.timer){ clearInterval(S.timer); S.timer = null; } S.page = null; render(); return; }
