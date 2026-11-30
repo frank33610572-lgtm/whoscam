@@ -522,7 +522,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-29.7';
+const BUILD = '2026-11-30.1';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -1121,7 +1121,7 @@ const HOME = {title:() => 'Whoscam', html:() => {
     const ni = $('#noinstall'); if (ni) ni.onclick = () => { S.instOff = true; save(); render(false); }; }};
 // ---------- real family circle (ntfy.sh) ----------
 const NTFY = 'https://ntfy.sh', BASE = location.origin + location.pathname, DEMO = /[?&]demo/.test(location.search);
-const STORE = 'whoscam-store-v1', KEEP = ['dq', 'instOff', 'big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
+const STORE = 'whoscam-store-v1', KEEP = ['outbox', 'dq', 'instOff', 'big', 'me', 'circle', 'guarding', 'trig', 'shareChat', 'paused', 'pts', 'today', 'done', 'seen', 'codes', 'log', 'tip', 'chats'];
 function chatTitle(){ const r = S.result;
   if (S.rec) return S.rec.sent ? '已通報銀行' : S.rec.who === 'family' ? '家人求助' : '我被騙了';
   if (r && (r.phoneOnly || r.idOnly || r.type === '官方網址')) return r.type;
@@ -1178,6 +1178,14 @@ async function pub(topic, message, opt = {}){
   const r = await fetch(NTFY + '/', {method:'POST', body:JSON.stringify(Object.assign({topic, message}, opt))});
   if (!r.ok) throw new Error('ntfy ' + r.status); return r.json();
 }
+// 寄件匣：家人警報送不出去（沒訊號、伺服器忙）時先存起來，恢復連線自動補送，不會遺失
+function queueAlert(item){ S.outbox = (S.outbox || []).filter(x => !(x.topic === item.topic && x.message === item.message)); S.outbox.push(item); if (S.outbox.length > 20) S.outbox = S.outbox.slice(-20); save(); }
+let FLUSHING = false;
+async function flushOutbox(){ if (FLUSHING || !(S.outbox || []).length || !navigator.onLine) return; FLUSHING = true; const sent = [];
+  try { for (const x of [...S.outbox]){ const late = Date.now() - x.t > 5 * 60e3;
+      try { await pub(x.topic, x.message, Object.assign({}, x.opt, late ? {title:'（稍早送出失敗，現在補送）' + (x.opt.title || '')} : {})); S.outbox = S.outbox.filter(y => y !== x); sent.push(x.name); } catch (e) { break; } }
+  } finally { FLUSHING = false; }
+  if (sent.length){ const names = [...new Set(sent)].join('、'); (S.log || []).forEach(l => { if (l.fail) { l.fail = 0; l.resent = true; } }); save(); toast(`已補送警報給 ${names}`); render(false); } }
 async function pull(topic, since){
   const r = await fetch(`${NTFY}/${topic}/json?poll=1&since=${since || 'all'}`); if (!r.ok) throw new Error('ntfy ' + r.status);
   return (await r.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(m => m && m.event === 'message');
@@ -1228,10 +1236,11 @@ function fireCircle(reason, manual){
   const real = act.filter(m => m.topic);
   S.log.unshift({to:act.map(m => m.name).join('、'), reason, t}); S.log = S.log.slice(0, 20);
   notify(`${real.length ? '正在通知' : '已通知'} ${act.map(m => m.name).join('、')}`, first);
-  Promise.allSettled(real.map(m => pub(m.topic, body, {title, tags:[kind === 'sos' ? 'rotating_light' : 'warning', 'whoscam-alert'], priority:kind === 'sos' ? 5 : 4, click:BASE}))).then(rs => {
-    const bad = rs.filter(x => x.status === 'rejected').length;
-    if (real.length) toast(bad ? `有 ${bad} 位家人沒送出，請檢查網路` : `已送到 ${real.map(m => m.name).join('、')} 的手機`);
-    if (bad) { S.log[0].fail = bad; render(false); }
+  const opt = {title, tags:[kind === 'sos' ? 'rotating_light' : 'warning', 'whoscam-alert'], priority:kind === 'sos' ? 5 : 4, click:BASE};
+  Promise.allSettled(real.map(m => navigator.onLine ? pub(m.topic, body, opt) : Promise.reject(new Error('offline')))).then(rs => {
+    const badM = real.filter((m, i) => rs[i].status === 'rejected'); badM.forEach(m => queueAlert({topic:m.topic, message:body, opt, name:m.name, t:Date.now()}));
+    if (real.length) toast(badM.length ? `${badM.map(m => m.name).join('、')} 暫時沒送出，恢復連線會自動補送` : `已送到 ${real.map(m => m.name).join('、')} 的手機`);
+    if (badM.length) { S.log[0].fail = badM.length; render(false); setTimeout(flushOutbox, 15e3); }
   });
   return true;
 }
@@ -1260,7 +1269,7 @@ const CASE = {title:() => '家人的狀況', html:() => {
   after:() => { const b = $('#ack'); if (!b) return; b.onclick = async () => { const g = S.guarding.find(x => x.topic === S.caseRef.topic), a = g.alerts.find(x => x.id === S.caseRef.id); b.disabled = true;
     try { await pub(g.topic, `${S.me || '家人'} 看到了，會馬上聯絡你。`, {title:'Whoscam 守護圈', tags:['eyes', 'whoscam-ack']}); a.acked = true; toast(`已告訴${g.name}你看到了`); render(false); } catch (e) { b.disabled = false; toast('沒有送出，請檢查網路'); } }; }};
 let syncing = false;
-async function sync(){
+async function sync(){ flushOutbox();
   if (syncing || !navigator.onLine) return; syncing = true; let changed = false;
   try {
     for (const m of S.circle.filter(x => x.topic)){
@@ -1368,7 +1377,7 @@ const FAMILY = {title:() => '家人守護圈', html:() => {
   <div class="sec"><h3>家人能做什麼</h3></div><div class="cando card"><div><b>可以</b><ul><li><span class="y">✓</span> 收到通知</li>${S.shareChat ? '<li><span class="y">✓</span> 看這次的可疑對話</li>' : ''}<li><span class="y">✓</span> 打電話關心</li><li><span class="y">✓</span> 回覆「我看到了」</li></ul></div><div><b>不可以</b><ul><li><span class="n">✕</span> 看你的帳戶</li><li><span class="n">✕</span> 凍結交易</li><li><span class="n">✕</span> 看其他聊天紀錄</li></ul></div></div>
   <button class="btn plain" id="pause">${S.paused ? '恢復守護' : '暫停通知'}</button>
   <div class="card" style="margin-top:12px"><b>也到銀行設定「指定聯絡人」</b><div class="lede" style="margin:4px 0 0;font-size:14.5px">很多銀行已開辦：解定存或大額匯款時，銀行會通知你指定的家人。</div></div>
-  <div class="card"><b>通知紀錄（只有你看得到）</b>${S.log.map(l => `<div class="lede" style="margin:4px 0 0;font-size:14px">${l.t}　${esc(l.to)}：${esc(l.reason)}${l.fail ? '（有人沒送出）' : ''}</div>`).join('') || '<div class="lede" style="margin:4px 0 0;font-size:14px">還沒有通知</div>'}</div>
+  <div class="card"><b>通知紀錄（只有你看得到）</b>${S.log.map(l => `<div class="lede" style="margin:4px 0 0;font-size:14px">${l.t}　${esc(l.to)}：${esc(l.reason)}${l.fail ? '（等待補送）' : l.resent ? '（已補送）' : ''}</div>`).join('') || '<div class="lede" style="margin:4px 0 0;font-size:14px">還沒有通知</div>'}</div>
   <p class="lede" style="font-size:12.5px;margin-top:10px">通知透過開源推播服務 ntfy.sh 傳送，每位家人有自己的私密頻道。${S.shareChat ? '開啟「讓家人看到可疑對話」時，通知會附上那段對話（帳號會遮蔽）。' : '目前通知只包含名字和詐騙類型。'}</p>`; },
   after:() => {
     const invite = () => {
@@ -1483,7 +1492,7 @@ async function takeShared(){ const q = new URLSearchParams(location.search); if 
 takeShared();
 setInterval(() => { if (!document.hidden) sync(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-window.addEventListener('online', () => sync());
+window.addEventListener('online', () => { sync(); flushOutbox(); });
 window.addEventListener('pagehide', saveNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 setTimeout(async () => { try { if (!navigator.onLine || location.protocol !== 'https:') return;
