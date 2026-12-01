@@ -173,7 +173,7 @@ button.alr{display:block;width:100%;text-align:left;border:0;color:var(--ink)}
 .quote{background:var(--brandsoft);color:var(--brandink);border-radius:14px;padding:10px 12px;font-weight:700;margin-top:6px}
 .mnote{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--mute);margin:0 0 8px}.mnote svg{width:16px;height:16px}
 .stage{margin:10px 0 2px;border-top:1px dashed var(--line);padding-top:8px}.stage small{font-size:12.5px;color:var(--mute);font-weight:700}
-.sbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.sbar span{font-size:11px;line-height:1.25;color:var(--mute);text-align:center;display:grid;gap:4px;justify-items:center}
+.sbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.sbar span{word-break:keep-all;font-size:11px;line-height:1.25;color:var(--mute);text-align:center;display:grid;gap:4px;justify-items:center}
 .sbar i{display:block;height:7px;width:100%;border-radius:9px;background:var(--line)}.sbar .on i{background:var(--amber)}.res.high .sbar .on i{background:var(--red)}.sbar .cur{color:var(--ink);font-weight:800}
 .stage p{margin:6px 0 0;font-size:14px;font-weight:700}
 .mini{background:var(--chat);border-radius:14px;padding:8px;margin-top:6px;max-height:150px;overflow:hidden;position:relative;font-size:13.5px}
@@ -288,6 +288,16 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .gtick{flex:none;width:34px;height:34px;margin:3px 0;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:#fff;padding:0}.gtick svg{width:16px;height:16px;stroke-width:3}.gi.ok .gtick{background:var(--green);border-color:var(--green)}
 .dsearch{width:100%;margin:10px 0 6px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--sub);color:var(--ink);font:inherit;font-size:15px}
 .dfil{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}.dfil button{border:1.5px solid var(--line);background:var(--bg);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700;min-height:36px}.dfil button.on{background:var(--brandsoft);border-color:var(--brand);color:var(--brandink)}
+.lshort{display:none}
+@media (max-width:360px){
+  .lfull{display:none}.lshort{display:inline}
+  .head .resetbtn{padding:0;width:44px;justify-content:center}.head .resetbtn .rlbl{display:none}
+  .head .t{min-width:0;overflow:hidden}.head .t b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.head .sosbtn{padding-left:12px;padding-right:12px}
+  .sbar span{font-size:10.5px}
+  :root[data-big] .heroB{grid-template-columns:1fr}
+  .heroB button{white-space:nowrap}
+  .compose{gap:5px;padding-left:8px;padding-right:8px}.compose .circ{width:42px;height:42px;min-width:42px}
+}
 .sheet{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 22px;transform:translateY(30px);transition:.25s}
 .overlay.on .sheet{transform:none}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -522,7 +532,7 @@ const fresh = () => ({tab:'home', tip:Math.floor(Math.random() * 6), page:null, 
   circle:/[?&]demo/.test(location.search) ? [{id:1,name:'志明',rel:'弟弟',status:'active',c:0}] : [], me:'', guarding:[], synced:0, chats:[], cur:'c' + Date.now(), shareChat:true, trig:{high:true, recover:true, ask:true}, share:false, paused:false, accepted:false, log:[],
   rec:null, pts:120, today:0, done:{}, seen:{}, vid:null, prog:0, q:0, pick:null, right:0, gain:0, codes:[], tasks:{}, invRel:'母親', listening:false});
 let S = fresh();
-const BUILD = '2026-11-30.1';
+const BUILD = '2026-12-01.1';
 let SAMPLE = null, TTS = null, DICT = null;
 if (/[?&]demo/.test(location.search)) document.documentElement.classList.add('demo');
 function webTTS(){ if (!('speechSynthesis' in window)) return null;
@@ -964,7 +974,7 @@ async function act(a){
 }
 function tick1(){ if (S.result && S.result.level !== 'low') tick('t1'); }
 async function onSend(){
-  const box = $('#msg'); const v = box.value.trim(); if (!v || S.busy) return; box.value = '';
+  const box = $('#msg'); const v = box.value.trim(); if (!v || S.busy) return; box.value = ''; box.style.height = '';
   if (S.flow === 'amount'){ const n = +v.replace(/[^\d]/g, ''); me({kind:'text', text:[v]}); if (!n){ bot({kind:'text', text:['請輸入數字，例如 50000。']}); render(true); return; } S.rec.amount = n; await makeReport(); return; }
   if (S.flow === 'note'){ me({kind:'text', text:[v]}); S.rec.note = v; await makeReport(); return; }
   const it = matchIntent(v); if (it){ me({kind:'text', text:[v]}); answerIntent(it); return; }
@@ -1014,7 +1024,7 @@ function msgHTML(m, i){
   else if (m.kind === 'result'){ const r = m.r, L = LV[r.level];
     body = `<div class="res ${r.level}"><div class="top">${tl(L.on)}<div><h3>${L.n}<br>${L.a}</h3></div></div><div class="body">${r.type && r.type !== '一般對話' ? `<span class="type">${r.phoneOnly || r.idOnly || r.type === '官方網址' ? '這是' : '這可能是'}${esc(r.type)}。</span>` : ''}${esc(r.why)}
       ${r.merged ? `<div class="mnote">${I('clock')}和前面的對話一起判斷${r.prev && r.prev !== r.level ? `：風險從「${LV[r.prev].n}」變成「${LV[r.level].n}」` : ''}</div>` : ''}
-      ${r.level !== 'low' ? (() => { const st = stageOf(r); return st.top >= 0 ? `<div class="stage"><small>詐騙進行到哪一步</small><div class="sbar">${STAGES.map((s, i) => `<span class="${st.on[i] ? 'on' : ''} ${i === st.top ? 'cur' : ''}"><i></i>${s[0]}</span>`).join('')}</div><p>${STAGE_TIP[st.top]}</p></div>` : ''; })() : ''}
+      ${r.level !== 'low' ? (() => { const st = stageOf(r); return st.top >= 0 ? `<div class="stage"><small>詐騙進行到哪一步</small><div class="sbar">${STAGES.map((s, i) => `<span class="${st.on[i] ? 'on' : ''} ${i === st.top ? 'cur' : ''}"><i></i>${s[0].replace(/^(取得|要錢或|不讓你|一直)/, '$1<wbr>')}</span>`).join('')}</div><p>${STAGE_TIP[st.top]}</p></div>` : ''; })() : ''}
       ${r.facts && r.facts.length ? `<div class="facts">${r.facts.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${(r.phoneOnly || r.idOnly || r.type === '官方網址') && r.check.length ? `<ul class="tips2">${r.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${r.names.length ? `<div class="tags">${r.names.map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>` : ''}<div style="margin-top:8px"><span class="badge ${r.ai ? '' : 'm'}">${r.ai ? 'Claude AI 分析' : !SAMPLE ? '防詐規則判斷' : r.aiFail ? '規則版（AI 暫時無法使用）' : '規則版（範例）'}</span></div></div>
@@ -1036,7 +1046,7 @@ function msgHTML(m, i){
   else if (m.kind === 'status'){ const R = m.rec || S.rec; body = `<div class="stat"><b>案件 ${esc(R.caseNo || '')}</b> · 用時 ${R.secs} 秒<ol>${['示範銀行 A 已受理', '風險複核中', '已提供帳戶保護建議'].map((s, j) => `<li class="${R.status > j ? 'on' : ''}">${s}</li>`).join('')}</ol></div>`; }
   return `<div class="row ${side} ${m.seen ? '' : 'in'}">${av}${body}</div>`;
 }
-const TABS = [['home', '首頁', 'home'], ['chat', '問 Whoscam', 'chat'], ['family', '家人守護', 'people'], ['learn', '防詐小劇場', 'film']];
+const TABS = [['home', '首頁', 'home'], ['chat', '問 Whoscam', 'chat', '問問看'], ['family', '家人守護', 'people'], ['learn', '防詐小劇場', 'film']];
 function setHTML(el, html){ if (el._h === html) return false; el.innerHTML = html; el._h = html; return true; }
 const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderChat(){
@@ -1056,16 +1066,16 @@ function renderChat(){
 function render(bottom){
   const key = S.tab + (S.page || ''), moved = S._key !== key; S._key = key;
   const act = S.circle.filter(m => m.status === 'active');
-  setHTML($('#tabs'), TABS.map(t => `<button data-tab="${t[0]}" ${S.tab === t[0] ? 'aria-current="page"' : ''}>${I(t[2])}${t[1]}</button>`).join(''));
+  setHTML($('#tabs'), TABS.map(t => `<button data-tab="${t[0]}" ${S.tab === t[0] ? 'aria-current="page"' : ''}>${I(t[2])}${t[3] ? `<span class="lfull">${t[1]}</span><span class="lshort">${t[3]}</span>` : t[1]}</button>`).join(''));
   const status = `<span class="${S.paused || !act.length ? 'off' : ''}"><i></i>${S.paused ? '守護圈暫停中' : act.length ? '守護中 · ' + esc(act.map(m => m.name).join('、')) : S.guarding.length ? '正在守護 ' + esc(S.guarding.map(g => g.name).join('、')) : '尚未邀請家人'}</span>`;
   const v = $('#view');
   if (S.tab === 'chat'){
-    setHTML($('#head'), `<button class="iconbtn" id="menubtn" aria-label="對話紀錄">${I('menu')}</button><div class="t"><b>Whoscam</b>${status}</div>${S.msgs.some(m => m.from === 'me') ? `<button class="resetbtn" data-act="newchat" data-label="" aria-label="新對話">${I('edit')}新對話</button>` : ''}<button class="sosbtn" data-act="sos" data-label="我可能被騙了">${I('sos')}我被騙了</button>`);
+    setHTML($('#head'), `<button class="iconbtn" id="menubtn" aria-label="對話紀錄">${I('menu')}</button><div class="t"><b>Whoscam</b>${status}</div>${S.msgs.some(m => m.from === 'me') ? `<button class="resetbtn" data-act="newchat" data-label="" aria-label="新對話">${I('edit')}<span class="rlbl">新對話</span></button>` : ''}<button class="sosbtn" data-act="sos" data-label="我可能被騙了">${I('sos')}我被騙了</button>`);
     v.className = 'view chatv' + (moved ? ' fade' : '');
     const appended = renderChat();
     const cp = $('#compose'), ck = `${S.flow}|${!!DICT}`;
     if (cp._k !== ck){ const old = $('#msg'), keep = old ? old.value : '';
-      cp.innerHTML = `<div class="compose"><button class="circ" data-act="shot" data-label="" aria-label="傳截圖">${I('img')}</button><textarea id="msg" rows="1" enterkeyhint="send" placeholder="${S.flow === 'amount' ? '輸入金額，例如 50000' : S.flow === 'note' ? '用一句話描述家人的狀況' : '貼上訊息或描述狀況'}" aria-label="訊息"></textarea>${DICT ? `<button class="circ" id="micbtn" aria-label="用說的">${I('mic')}</button>` : ''}<button class="circ send" id="sendbtn" aria-label="送出">${I('send')}</button></div>`;
+      cp.innerHTML = `<div class="compose"><button class="circ" data-act="shot" data-label="" aria-label="傳截圖">${I('img')}</button><textarea id="msg" rows="1" enterkeyhint="send" placeholder="${S.flow === 'amount' ? '輸入金額，例如 50000' : S.flow === 'note' ? '用一句話描述家人的狀況' : innerWidth <= 360 ? '貼上或描述狀況' : '貼上訊息或描述狀況'}" aria-label="訊息"></textarea>${DICT ? `<button class="circ" id="micbtn" aria-label="用說的">${I('mic')}</button>` : ''}<button class="circ send" id="sendbtn" aria-label="送出">${I('send')}</button></div>`;
       cp._k = ck; const ta = $('#msg'); ta.value = keep;
       $('#sendbtn').onclick = onSend; $('#sendbtn').onpointerdown = e => { if (document.activeElement === $('#msg')) e.preventDefault(); }; ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); onSend(); } };
       ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; };
