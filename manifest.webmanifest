@@ -1,7 +1,7 @@
 {
-  "name": "Whoscam 防詐小幫手",
-  "short_name": "Whoscam",
-  "description": "把可疑的截圖或對話傳給 Whoscam，30 秒告訴你風險和下一步。",
+  "name": "GotChaScam 防詐小幫手",
+  "short_name": "GotChaScam",
+  "description": "把可疑的截圖或對話傳給 GotChaScam，30 秒告訴你風險和下一步。",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",

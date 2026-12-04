@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whoscam 防詐小幫手</title>
-<meta name="description" content="把可疑的截圖或對話傳給 Whoscam，30 秒告訴你風險和下一步。">
+<title>GotChaScam 防詐小幫手</title>
+<meta name="description" content="把可疑的截圖或對話傳給 GotChaScam，30 秒告訴你風險和下一步。">
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Whoscam">
+<meta name="apple-mobile-web-app-title" content="GotChaScam">
 <style>
 /* VOICE everyday app for all ages: calm, warm, one thing at a time
    IDEA a chat with a friend who knows scams, like the LINE people already use
@@ -289,6 +289,7 @@ h2.hi{font-size:26px;line-height:1.2;font-weight:900;margin:10px 0 4px}
 .dsearch{width:100%;margin:10px 0 6px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--sub);color:var(--ink);font:inherit;font-size:15px}
 .dfil{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}.dfil button{border:1.5px solid var(--line);background:var(--bg);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700;min-height:36px}.dfil button.on{background:var(--brandsoft);border-color:var(--brand);color:var(--brandink)}
 .lshort{display:none}
+@media (max-width:440px){.lfull{display:none}.lshort{display:inline}}
 @media (max-width:360px){
   .lfull{display:none}.lshort{display:inline}
   .head .resetbtn{padding:0;width:44px;justify-content:center}.head .resetbtn .rlbl{display:none}
@@ -365,7 +366,7 @@ html:not(.demo) .tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   <aside class="side">
     <span class="pill">展示模式</span>
     <h2>像問朋友一樣：傳過來，就告訴你下一步</h2>
-    <p>把可疑的截圖或對話傳給 Whoscam 小幫手，它回你紅綠燈和一個最該做的事；被騙了也是一題一題陪你處理，報告直接寫好送銀行。截圖在你的手機上辨識，不會上傳；判斷用防詐規則。銀行與商家均為虛構。</p>
+    <p>把可疑的截圖或對話傳給 GotChaScam 小幫手，它回你紅綠燈和一個最該做的事；被騙了也是一題一題陪你處理，報告直接寫好送銀行。截圖在你的手機上辨識，不會上傳；判斷用防詐規則。銀行與商家均為虛構。</p>
     <div class="sc"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3>可用性測試任務</h3><button class="link" id="reset">重設原型</button></div><div id="tasks"></div></div>
   </aside>
 </div>
@@ -768,7 +769,7 @@ function untype(){ S.msgs = S.msgs.filter(m => m.kind !== 'typing'); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function chips(list){ S.msgs.push({from:'bot', kind:'chips', chips:list}); }
 function greet(){
-  bot({kind:'text', text:['嗨，我是 Whoscam 防詐小幫手。', '收到怪怪的訊息嗎？選一個開始，30 秒告訴你風險和下一步。']});
+  bot({kind:'text', text:['嗨，我是 GotChaScam 防詐小幫手。', '收到怪怪的訊息嗎？選一個開始，30 秒告訴你風險和下一步。']});
   S.msgs.push({from:'bot', kind:'start'});
 }
 async function analyseText(text, scen, label, shots, noEcho, src, o){
@@ -870,7 +871,7 @@ const INTENTS = [
   steps:['撥打 165 反詐騙專線（24 小時）或 110', '也可以到附近的派出所', '準備：對話截圖、對方帳號或電話、匯款收據、時間和金額', '已經匯款的話越快越好，也要打給你匯出的銀行請他們攔阻'], chips:['call', 'sos']},
  {id:'reply', re:/((要不要|該不該|怎麼|要怎麼|如何).{0,4}(回|回覆|回應|封鎖|拒絕))/, go:'reply'},
  {id:'family', title:'擔心家人被騙，可以這樣做', re:/(我的?)?(媽|爸|阿嬤|阿公|奶奶|爺爺|外婆|外公|家人|老公|老婆|小孩|兒子|女兒|弟|妹|哥|姊).{0,10}(被騙|詐騙|怪怪|一直講|要匯|要投資|要解定存|借錢)/,
-  steps:['先不要責怪，用關心的語氣問他發生什麼事', '請他把對話傳給你，或一起用 Whoscam 檢查', '已經要匯款或解定存的話，可以用「我是擔心家人」通知銀行加強關懷', '邀請他加入家人守護圈，下次有風險你會收到通知'], chips:['famsos', 'gofam']},
+  steps:['先不要責怪，用關心的語氣問他發生什麼事', '請他把對話傳給你，或一起用 GotChaScam 檢查', '已經要匯款或解定存的話，可以用「我是擔心家人」通知銀行加強關懷', '邀請他加入家人守護圈，下次有風險你會收到通知'], chips:['famsos', 'gofam']},
  {id:'hello', title:'我可以幫你做這些事', re:/^(你好|嗨|哈囉|hi|hello|help|幫助|怎麼用|你可以做什麼|你會什麼)[!！?？。]*$/i,
   steps:['傳截圖或貼上可疑訊息：告訴你風險和下一步', '說說你遇到的狀況，例如「我點了連結」「我給了驗證碼」', '被騙了按「我被騙了」：一步步陪你處理、寫好報告送銀行', '家人守護：有風險時通知家人'], chips:['shot', 'examples']},
 ];
@@ -892,14 +893,14 @@ function attachList(){ const R = S.rec, list = []; S.shots.forEach((u, i) => lis
   if (S.result) list.push({k:'txt', n:`對話紀錄 ${S.result.lines.filter(l => l.who !== undefined).length} 則`}, {k:'res', n:`檢查結果：${LV[S.result.level].n}`}); (R ? R.extra : []).forEach(x => list.push(x)); return list; }
 function templateReport(){ const R = S.rec, r = S.result, act = S.circle.find(m => m.status === 'active');
   const keys = r ? RULES.filter(x => r.found[x.k]).map(x => `「${(r.first[x.k] || '').slice(0, 24)}」`).slice(0, 3) : []; const kind = r && r.type !== '一般對話' ? r.type : '可疑來電或訊息';
-  if (R.who === 'family') return `【疑似詐騙關懷通報】\n通報人：${act ? act.name + '的家人' : '家人'}（Whoscam 守護圈成員）\n關心對象：${act ? act.name : '守護圈成員'}\n觀察到的狀況：${R.note || '尚未填寫'}\n${r ? `Whoscam 檢查結果：${LV[r.level].n}，疑似${kind}\n` : ''}請求：請於本人臨櫃或轉帳時加強關懷提問，必要時聯繫通報人。\n說明：家屬通報僅作為關懷線索，不要求凍結帳戶。`;
-  return `【疑似詐騙通報】\n通報人：本人（帳戶持有人）\n事件類型：疑似${kind}${r ? `（Whoscam 檢查：${LV[r.level].n}）` : ''}\n發生經過：${r ? r.why : '接到可疑來電或訊息，對方要求轉帳。'}\n${keys.length ? `關鍵訊息：\n${keys.map((k, i) => `${i + 1}. ${k}`).join('\n')}\n` : ''}對方帳號：${acctOf() || '尚未取得'}\n已匯出金額：新台幣 ${Number(R.amount || 0).toLocaleString('en-US')} 元\n請求：請協助風險複核、暫停可疑交易，並提供帳戶保護建議；必要時協助通報警方。`; }
+  if (R.who === 'family') return `【疑似詐騙關懷通報】\n通報人：${act ? act.name + '的家人' : '家人'}（GotChaScam 守護圈成員）\n關心對象：${act ? act.name : '守護圈成員'}\n觀察到的狀況：${R.note || '尚未填寫'}\n${r ? `GotChaScam 檢查結果：${LV[r.level].n}，疑似${kind}\n` : ''}請求：請於本人臨櫃或轉帳時加強關懷提問，必要時聯繫通報人。\n說明：家屬通報僅作為關懷線索，不要求凍結帳戶。`;
+  return `【疑似詐騙通報】\n通報人：本人（帳戶持有人）\n事件類型：疑似${kind}${r ? `（GotChaScam 檢查：${LV[r.level].n}）` : ''}\n發生經過：${r ? r.why : '接到可疑來電或訊息，對方要求轉帳。'}\n${keys.length ? `關鍵訊息：\n${keys.map((k, i) => `${i + 1}. ${k}`).join('\n')}\n` : ''}對方帳號：${acctOf() || '尚未取得'}\n已匯出金額：新台幣 ${Number(R.amount || 0).toLocaleString('en-US')} 元\n請求：請協助風險複核、暫停可疑交易，並提供帳戶保護建議；必要時協助通報警方。`; }
 async function writeReport(){ const R = S.rec; R.report = templateReport(); R.by = 'template'; if (!SAMPLE || !S.result || !S.result.ai) return;
   try { const conv = S.result.lines.filter(l => l.who !== undefined).slice(0, 40).map((m, i) => `[${i + 1}] ${m.who || '對方'}：${m.text}`).join('\n');
     const out = await SAMPLE(`你是協助詐騙受害者向銀行通報的助理。依下列資料寫一份可直接送給銀行防詐單位的繁體中文「${R.who === 'family' ? '疑似詐騙關懷通報' : '疑似詐騙通報'}」。
 格式固定，每項一行：【標題】、通報人、事件類型、發生經過（2–3 句，具體客觀、依時間順序）、關鍵訊息（最多 3 則，引用原文）、對方帳號、${R.who === 'family' ? '觀察到的狀況' : '已匯出金額'}、請求。不要編造資料裡沒有的姓名、帳號、時間或金額，沒有的寫「尚未取得」。只輸出報告本文。
 資料：通報人：${R.who === 'family' ? '使用者的家人' : '帳戶持有人本人'}；${R.who === 'family' ? '家人觀察：' + (R.note || '') : '已匯出：新台幣 ' + R.amount + ' 元'}
-Whoscam 檢查：${LV[S.result.level].n}；類型：${S.result.type}；說明：${S.result.why}；對方帳號：${acctOf() || '尚未取得'}
+GotChaScam 檢查：${LV[S.result.level].n}；類型：${S.result.type}；說明：${S.result.why}；對方帳號：${acctOf() || '尚未取得'}
 對話：
 ${conv}`, {modelTier:'default'});
     const t = String(out.text || '').trim(); if (t.length > 40){ R.report = t.slice(0, 1600); R.by = 'ai'; } } catch (e) {} }
@@ -915,8 +916,8 @@ async function makeReport(){ S.flow = null; typing(); const t0 = Date.now(); awa
   bot({kind:'text', text:[S.rec.who === 'family' ? '我幫你寫好給銀行的關懷通報了。' : '我幫你寫好給銀行的報告了，證據也附上了。', '確認沒問題就送出，越快越好。']});
   S.scrollTo = '.rep'; bot({kind:'report', rec:S.rec}); chips([{t:'送給示範銀行 A', a:'r_bank', red:true, ic:'bank'}, {t:'其他銀行：複製報告', a:'r_other', ic:'copy'}, {t:'修改報告', a:'r_edit', ic:'edit'}, {t:'加入匯款明細', a:'r_more', ic:'plus'}]); render(); }
 function bankSheet(){ const att = attachList();
-  sheet(`<h3>送給示範銀行 A</h3><p class="lede">你會在銀行自己的頁面確認，Whoscam 看不到你的帳號密碼。</p>
-  <div class="bank"><div class="bar"><span>示範銀行 A</span><span>授權頁</span></div><div class="in"><b>Whoscam 想要：</b><ul><li>送出這份報告與 ${att.length} 項證據</li><li>查詢處理進度</li></ul><b>Whoscam 不能：</b><ul><li>看到你的帳密、餘額</li><li>幫你轉帳或取消交易</li></ul>
+  sheet(`<h3>送給示範銀行 A</h3><p class="lede">你會在銀行自己的頁面確認，GotChaScam 看不到你的帳號密碼。</p>
+  <div class="bank"><div class="bar"><span>示範銀行 A</span><span>授權頁</span></div><div class="in"><b>GotChaScam 想要：</b><ul><li>送出這份報告與 ${att.length} 項證據</li><li>查詢處理進度</li></ul><b>GotChaScam 不能：</b><ul><li>看到你的帳密、餘額</li><li>幫你轉帳或取消交易</li></ul>
   <label class="chk"><input type="checkbox" id="auth">我同意授權示範銀行 A 接收這份報告</label></div></div><button class="btn red" id="sendbank" disabled>送出</button>`);
   $('#auth').onchange = e => $('#sendbank').disabled = !e.target.checked;
   $('#sendbank').onclick = async () => { closeSheet(); const R = S.rec; R.sent = true; R.secs = Math.round((Date.now() - R.t0) / 1000); R.caseNo = 'WC' + String(Date.now()).slice(-6);
@@ -926,10 +927,10 @@ function bankSheet(){ const att = attachList();
     chips([{t:'打 165', a:'call', ic:'phone'}, {t:'複製報告', a:'r_copy', ic:'copy'}, {t:'完成', a:'done'}]); render(true); };
 }
 function resultText(r){ const L = LV[r.level];
-  return [`【Whoscam 檢查結果】${L.n}：${L.a}`, r.type && r.type !== '一般對話' ? `這可能是${r.type}。` : '', r.why, r.names && r.names.length ? `警訊：${r.names.join('、')}` : '',
-    r.level !== 'low' ? '提醒：先不要付款，自己打 165 或官方電話查證。' : '', `用 Whoscam 檢查可疑訊息：${location.origin}${location.pathname}`].filter(Boolean).join('\n'); }
+  return [`【GotChaScam 檢查結果】${L.n}：${L.a}`, r.type && r.type !== '一般對話' ? `這可能是${r.type}。` : '', r.why, r.names && r.names.length ? `警訊：${r.names.join('、')}` : '',
+    r.level !== 'low' ? '提醒：先不要付款，自己打 165 或官方電話查證。' : '', `用 GotChaScam 檢查可疑訊息：${location.origin}${location.pathname}`].filter(Boolean).join('\n'); }
 function shareResult(){ const r = S.result; if (!r) return; const txt = resultText(r);
-  if (navigator.share) navigator.share({title:'Whoscam 檢查結果', text:txt}).catch(() => {});
+  if (navigator.share) navigator.share({title:'GotChaScam 檢查結果', text:txt}).catch(() => {});
   else window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank', 'noopener'); }
 function copyText(t){ try { navigator.clipboard.writeText(t).then(() => toast('已複製報告'), () => toast('無法複製，請長按文字手動複製')); } catch (e) { toast('無法複製，請長按文字手動複製'); } }
 
@@ -996,7 +997,7 @@ function startDictation(){ if (!DICT) return; wireDict(); if (S.listening){ DICT
 
 // ---------- render ----------
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
-function notify(title, body){ const n = $('#notif'); n.innerHTML = `<div class="logo">W</div><div><b>${esc(title)}</b><div>${esc(body)}</div></div>`; n.classList.add('on'); clearTimeout(notify.h); notify.h = setTimeout(() => n.classList.remove('on'), 4200); }
+function notify(title, body){ const n = $('#notif'); n.innerHTML = `<div class="logo">G</div><div><b>${esc(title)}</b><div>${esc(body)}</div></div>`; n.classList.add('on'); clearTimeout(notify.h); notify.h = setTimeout(() => n.classList.remove('on'), 4200); }
 function pushLayer(){ try { history.pushState({wl:Date.now()}, ''); } catch (e) {} }
 function sheet(h){ const o = $('#overlay'), s = $('#sheet'); if (!o.classList.contains('on')) pushLayer(); s.style.transform = ''; s.innerHTML = `<div class="grab"></div>${h}`; s.scrollTop = 0; o.classList.add('on'); }
 // drag the sheet down to close it
@@ -1015,7 +1016,7 @@ function msgHTML(m, i){
     <button class="slink" data-act="examples" data-label="試試範例">沒有對話？試試範例 →</button></div>`;
   if (m.kind === 'exlist') return m.used ? '' : `<div class="exlist ${m.seen ? '' : 'in'}">${['簡訊', '電話', '對話', '交友', '網拍', '求職', '一般'].map(g => `<div class="exg"><small>${g}</small><div>${SCEN.filter(s => s.g === g).map(s => `<button class="chip ${g === '一般' ? 'dim' : ''}" data-act="ex:${s.id}" data-label="${esc(s.name)}">${esc(s.name)}</button>`).join('')}</div></div>`).join('')}</div>`;
   if (m.kind === 'chips') return m.used ? '' : `<div class="chips ${m.seen ? '' : 'in'}">${m.chips.map(c => `<button class="chip ${c.main ? 'main' : ''} ${c.red ? 'red' : ''} ${c.dim ? 'dim' : ''}" data-act="${c.a}" data-label="${esc(c.t)}">${c.ic ? I(c.ic) : ''}${esc(c.t)}</button>`).join('')}</div>`;
-  const side = m.from === 'me' ? 'me' : ''; const av = m.from === 'bot' ? '<div class="av">W</div>' : '';
+  const side = m.from === 'me' ? 'me' : ''; const av = m.from === 'bot' ? '<div class="av">G</div>' : '';
   let body = '';
   if (m.kind === 'typing') body = `<div class="bub"><div class="typing"><i></i><i></i><i></i></div></div>`;
   else if (m.kind === 'text') body = `<div class="bub">${m.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
@@ -1046,7 +1047,7 @@ function msgHTML(m, i){
   else if (m.kind === 'status'){ const R = m.rec || S.rec; body = `<div class="stat"><b>案件 ${esc(R.caseNo || '')}</b> · 用時 ${R.secs} 秒<ol>${['示範銀行 A 已受理', '風險複核中', '已提供帳戶保護建議'].map((s, j) => `<li class="${R.status > j ? 'on' : ''}">${s}</li>`).join('')}</ol></div>`; }
   return `<div class="row ${side} ${m.seen ? '' : 'in'}">${av}${body}</div>`;
 }
-const TABS = [['home', '首頁', 'home'], ['chat', '問 Whoscam', 'chat', '問問看'], ['family', '家人守護', 'people'], ['learn', '防詐小劇場', 'film']];
+const TABS = [['home', '首頁', 'home'], ['chat', '問 GotChaScam', 'chat', '問問看'], ['family', '家人守護', 'people'], ['learn', '防詐小劇場', 'film']];
 function setHTML(el, html){ if (el._h === html) return false; el.innerHTML = html; el._h = html; return true; }
 const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderChat(){
@@ -1070,7 +1071,7 @@ function render(bottom){
   const status = `<span class="${S.paused || !act.length ? 'off' : ''}"><i></i>${S.paused ? '守護圈暫停中' : act.length ? '守護中 · ' + esc(act.map(m => m.name).join('、')) : S.guarding.length ? '正在守護 ' + esc(S.guarding.map(g => g.name).join('、')) : '尚未邀請家人'}</span>`;
   const v = $('#view');
   if (S.tab === 'chat'){
-    setHTML($('#head'), `<button class="iconbtn" id="menubtn" aria-label="對話紀錄">${I('menu')}</button><div class="t"><b>Whoscam</b>${status}</div>${S.msgs.some(m => m.from === 'me') ? `<button class="resetbtn" data-act="newchat" data-label="" aria-label="新對話">${I('edit')}<span class="rlbl">新對話</span></button>` : ''}<button class="sosbtn" data-act="sos" data-label="我可能被騙了">${I('sos')}我被騙了</button>`);
+    setHTML($('#head'), `<button class="iconbtn" id="menubtn" aria-label="對話紀錄">${I('menu')}</button><div class="t"><b>GotChaScam</b>${status}</div>${S.msgs.some(m => m.from === 'me') ? `<button class="resetbtn" data-act="newchat" data-label="" aria-label="新對話">${I('edit')}<span class="rlbl">新對話</span></button>` : ''}<button class="sosbtn" data-act="sos" data-label="我可能被騙了">${I('sos')}我被騙了</button>`);
     v.className = 'view chatv' + (moved ? ' fade' : '');
     const appended = renderChat();
     const cp = $('#compose'), ck = `${S.flow}|${!!DICT}`;
@@ -1088,7 +1089,7 @@ function render(bottom){
   } else {
     const cp = $('#compose'); if (cp._k){ cp.innerHTML = ''; cp._k = null; }
     const V = S.page === 'video' ? VIDEO : S.page === 'case' ? CASE : S.tab === 'home' ? HOME : S.tab === 'family' ? FAMILY : LEARN;
-    setHTML($('#head'), V === HOME ? `<div class="logo">W</div><div class="t"><b>Whoscam</b>${status}</div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><button class="badge" data-tab="learn" aria-label="我的點數，去防詐小劇場" style="border:0;font-size:14px;padding:6px 12px;min-height:40px;align-items:center;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</button>`
+    setHTML($('#head'), V === HOME ? `<div class="logo">G</div><div class="t"><b>GotChaScam</b>${status}</div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><button class="badge" data-tab="learn" aria-label="我的點數，去防詐小劇場" style="border:0;font-size:14px;padding:6px 12px;min-height:40px;align-items:center;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</button>`
       : `${S.page ? `<button class="iconbtn" id="back" aria-label="返回">${I('back')}</button>` : ''}<div class="t"><b style="font-size:19px">${V.title()}</b></div><button class="aa" data-aa aria-label="${S.big ? '改回一般字體' : '放大字體'}" aria-pressed="${!!S.big}">${S.big ? 'A−' : 'A+'}</button><span class="badge" style="font-size:14px;padding:4px 12px;background:var(--brandsoft);color:var(--brandink)">${S.pts} 點</span>`);
     const keepY = bottom === false && !moved ? v.scrollTop : 0;
     v._mode = 'page'; v.className = 'view pagev' + (moved ? ' fade' : ''); v.innerHTML = V.html(); V.after && V.after();
@@ -1102,12 +1103,12 @@ let BIP = null; const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent), STANDA
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; if (S.tab === 'home' && !S.page) render(false); });
 window.addEventListener('appinstalled', () => { BIP = null; S.instOff = true; save(); toast('已安裝到手機桌面'); render(false); });
 function installCard(){ if (STANDALONE || S.instOff || (!BIP && !IOS)) return '';
-  return `<div class="install"><span class="si">${I('phone')}</span><span><b>把 Whoscam 放到手機桌面</b>${BIP ? '一鍵打開；之後在簡訊、LINE 或相簿按「分享」→ Whoscam 就能直接檢查' : 'Safari 點下方「分享」鍵 → 「加入主畫面」，就能像 App 一樣用'}</span>${BIP ? '<button class="btn small" id="doinstall">安裝</button>' : ''}<button class="x" id="noinstall" aria-label="不要再顯示">×</button></div>`; }
+  return `<div class="install"><span class="si">${I('phone')}</span><span><b>把 GotChaScam 放到手機桌面</b>${BIP ? '一鍵打開；之後在簡訊、LINE 或相簿按「分享」→ GotChaScam 就能直接檢查' : 'Safari 點下方「分享」鍵 → 「加入主畫面」，就能像 App 一樣用'}</span>${BIP ? '<button class="btn small" id="doinstall">安裝</button>' : ''}<button class="x" id="noinstall" aria-label="不要再顯示">×</button></div>`; }
 function offlineBar(){ const b = $('#offbar'); if (!b) return; const off = !navigator.onLine; b.classList.toggle('on', off);
   b.innerHTML = off ? `${I('bulb')}<span>目前沒有網路：文字訊息仍可檢查，截圖辨識和家人通知會等恢復連線</span>` : ''; }
 window.addEventListener('offline', () => { offlineBar(); toast('網路中斷了，文字檢查仍可使用'); });
 window.addEventListener('online', () => { offlineBar(); toast('網路已恢復'); });
-const HOME = {title:() => 'Whoscam', html:() => {
+const HOME = {title:() => 'GotChaScam', html:() => {
   const hr = new Date().getHours(), hi = hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安';
   const act = S.circle.filter(m => m.status === 'active'), done = Object.keys(S.done).length, r = S.result;
   const hot = []; S.guarding.forEach(g => g.alerts.filter(a => !a.seen && !a.test).forEach(a => hot.push({g, a})));
@@ -1120,7 +1121,7 @@ const HOME = {title:() => 'Whoscam', html:() => {
   ${installCard()}
   <div class="sec"><h3>所有功能</h3></div>
   <div class="tiles">
-    <button class="tile" data-tab="chat"><span class="si">${I('chat')}</span><b>問 Whoscam</b><span>用聊天的方式問，像問朋友一樣</span></button>
+    <button class="tile" data-tab="chat"><span class="si">${I('chat')}</span><b>問 GotChaScam</b><span>用聊天的方式問，像問朋友一樣</span></button>
     <button class="tile g" data-tab="family"><span class="si">${I('people')}</span><b>家人守護圈</b><span>${S.paused ? '暫停中' : act.length ? '守護中 · ' + esc(act.map(m => m.name).join('、')) : S.guarding.length ? '你正在守護 ' + esc(S.guarding.map(g => g.name).join('、')) : '邀請家人，出事時通知他們'}</span></button>
     <button class="tile a" data-tab="learn"><span class="si">${I('film')}</span><b>防詐小劇場</b><span>${S.dq && S.dq.day === dailyQ().day ? `看完 ${done}/4 部 · ${S.pts} 點可換好禮` : '今天的「每日一題」還沒答 · +10 點'}</span></button>
     <a class="tile r" href="tel:165"><span class="si">${I('phone')}</span><b>撥打 165</b><span>反詐騙專線，24 小時都能打</span></a>
@@ -1209,18 +1210,18 @@ function sysNotify(title, body, tag){
   } catch (e) {}
 }
 function inviteLink(m){ return `${BASE}#join=${b64e(JSON.stringify({t:m.topic, n:S.me || '家人', r:m.rel}))}`; }
-function inviteText(m){ return `${S.me || '我'} 邀請你加入 Whoscam 家人守護圈：之後他遇到詐騙風險時，你的手機會收到通知和那段可疑對話。點連結按「同意加入」：\n${inviteLink(m)}${m.code ? `\n\n或打開 Whoscam →「家人守護」→「輸入邀請代碼」：${fmtCode(m.code)}` : ''}`; }
+function inviteText(m){ return `${S.me || '我'} 邀請你加入 GotChaScam 家人守護圈：之後他遇到詐騙風險時，你的手機會收到通知和那段可疑對話。點連結按「同意加入」：\n${inviteLink(m)}${m.code ? `\n\n或打開 GotChaScam →「家人守護」→「輸入邀請代碼」：${fmtCode(m.code)}` : ''}`; }
 function shareSheet(m){
   const txt = inviteText(m);
   sheet(`<h3>把邀請傳給${esc(m.name)}</h3><p class="lede">${esc(m.name)}打開連結、按「同意加入」後，這裡會自動變成「守護中」。</p>
-  ${m.code ? `<div class="codebox"><small>邀請代碼</small><b>${fmtCode(m.code)}</b><button class="btn plain small" id="ccopy">${I('copy')}複製代碼</button><span>家人也可以在 Whoscam「家人守護 → 輸入邀請代碼」輸入</span></div>` : ''}
+  ${m.code ? `<div class="codebox"><small>邀請代碼</small><b>${fmtCode(m.code)}</b><button class="btn plain small" id="ccopy">${I('copy')}複製代碼</button><span>家人也可以在 GotChaScam「家人守護 → 輸入邀請代碼」輸入</span></div>` : ''}
   <a class="btn line" href="https://line.me/R/msg/text/?${encodeURIComponent(txt)}" target="_blank" rel="noopener">用 LINE 傳送</a>
   ${navigator.share ? '<button class="btn soft" id="nshare" style="margin-top:10px">其他方式分享</button>' : ''}
   <button class="btn plain" id="ncopy" style="margin-top:10px">${I('copy')}複製邀請連結</button>
   <div class="invbox">${esc(inviteLink(m))}</div>
   <button class="btn plain" id="nrm" style="margin-top:14px;color:var(--red)">取消這個邀請</button>`);
   const cc = $('#ccopy'); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText(fmtCode(m.code)).then(() => toast('已複製代碼')); } catch (e) {} };
-  const sh = $('#nshare'); if (sh) sh.onclick = () => navigator.share({title:'Whoscam 家人守護圈', text:txt}).catch(() => {});
+  const sh = $('#nshare'); if (sh) sh.onclick = () => navigator.share({title:'GotChaScam 家人守護圈', text:txt}).catch(() => {});
   $('#ncopy').onclick = () => { try { navigator.clipboard.writeText(txt).then(() => toast('已複製，貼到 LINE 或簡訊傳給家人'), () => toast('無法複製，請長按連結')); } catch (e) { toast('無法複製，請長按連結'); } };
   $('#nrm').onclick = () => { S.circle = S.circle.filter(x => x !== m); closeSheet(); toast('已取消邀請'); render(); };
 }
@@ -1241,7 +1242,7 @@ function fireCircle(reason, manual){
   const act = S.circle.filter(m => m.status === 'active'); if (!act.length || S.paused) return false;
   const kind = manual ? 'ask' : reason === '按下求助' ? 'sos' : 'auto', who = S.me || '你關心的家人';
   const body = caseText(kind), first = body.split('\n')[0];
-  const title = kind === 'ask' ? `Whoscam：${who}需要你幫忙` : kind === 'sos' ? `Whoscam：${who}按下了「我被騙了」` : `Whoscam：${who}可能遇到詐騙`;
+  const title = kind === 'ask' ? `GotChaScam：${who}需要你幫忙` : kind === 'sos' ? `GotChaScam：${who}按下了「我被騙了」` : `GotChaScam：${who}可能遇到詐騙`;
   const t = new Date().toLocaleTimeString('zh-TW', {hour:'2-digit', minute:'2-digit'});
   const real = act.filter(m => m.topic);
   S.log.unshift({to:act.map(m => m.name).join('、'), reason, t}); S.log = S.log.slice(0, 20);
@@ -1277,7 +1278,7 @@ const CASE = {title:() => '家人的狀況', html:() => {
     <div class="card cv">${c['來源'] ? `<div class="cvsrc">${I('shield', 'style="width:16px;height:16px;vertical-align:-3px"')} 來源：${esc(c['來源'])}</div>` : ''}${an.lines.map(o => o.who === undefined ? `<div class="cvday">${esc(o.day)}</div>` : `<div class="cvm ${o.who === '我' ? 'me' : ''} ${o.hits.length ? 'hit' : ''}"><small>${esc(o.who === '我' ? g.name : o.who || '對方')}</small>${esc(o.text)}${o.hits.length ? `<em>${o.hits.map(k => RULES.find(x => x.k === k).name).join('、')}</em>` : ''}</div>`).join('')}</div>`
     : a.test ? '' : `<div class="card"><div class="lede" style="margin:0">${esc(g.name)}這次沒有附上對話。</div></div>`}`; },
   after:() => { const b = $('#ack'); if (!b) return; b.onclick = async () => { const g = S.guarding.find(x => x.topic === S.caseRef.topic), a = g.alerts.find(x => x.id === S.caseRef.id); b.disabled = true;
-    try { await pub(g.topic, `${S.me || '家人'} 看到了，會馬上聯絡你。`, {title:'Whoscam 守護圈', tags:['eyes', 'whoscam-ack']}); a.acked = true; toast(`已告訴${g.name}你看到了`); render(false); } catch (e) { b.disabled = false; toast('沒有送出，請檢查網路'); } }; }};
+    try { await pub(g.topic, `${S.me || '家人'} 看到了，會馬上聯絡你。`, {title:'GotChaScam 守護圈', tags:['eyes', 'whoscam-ack']}); a.acked = true; toast(`已告訴${g.name}你看到了`); render(false); } catch (e) { b.disabled = false; toast('沒有送出，請檢查網路'); } }; }};
 let syncing = false;
 async function sync(){ flushOutbox();
   if (syncing || !navigator.onLine) return; syncing = true; let changed = false;
@@ -1295,8 +1296,8 @@ async function sync(){ flushOutbox();
       let ms; try { ms = await pull(g.topic, g.lastId); } catch (e) { continue; }
       for (const x of ms){ g.lastId = x.id;
         if ((has(x, 'whoscam-alert') || has(x, 'whoscam-test')) && !g.alerts.some(a => a.id === x.id)){
-          g.alerts.unshift({id:x.id, time:x.time, title:x.title || 'Whoscam', msg:x.message, test:has(x, 'whoscam-test'), seen:false}); g.alerts = g.alerts.slice(0, 30); changed = true;
-          const hd = parseCase(x.message).head; notify(x.title || 'Whoscam 守護圈', hd); if (document.hidden) sysNotify(x.title || 'Whoscam 守護圈', hd, x.id);
+          g.alerts.unshift({id:x.id, time:x.time, title:x.title || 'GotChaScam', msg:x.message, test:has(x, 'whoscam-test'), seen:false}); g.alerts = g.alerts.slice(0, 30); changed = true;
+          const hd = parseCase(x.message).head; notify(x.title || 'GotChaScam 守護圈', hd); if (document.hidden) sysNotify(x.title || 'GotChaScam 守護圈', hd, x.id);
         }
         if (has(x, 'whoscam-left')){ g.removed = true; changed = true; }
       }
@@ -1322,20 +1323,20 @@ function joinConfirm(inv){
   <button class="btn" id="jok" style="margin-top:14px">同意加入</button><button class="btn plain" data-close style="margin-top:10px">先不要</button>`);
   $('#jok').onclick = async () => { const me = $('#jname').value.trim(); if (!me) { toast('請輸入你的稱呼'); return; }
     $('#jok').disabled = true; $('#jok').textContent = '連線中…';
-    try { const x = await pub(inv.t, `${me} 已加入守護圈。之後 ${name} 遇到詐騙風險時，你會收到通知。`, {title:'Whoscam 守護圈', tags:['white_check_mark', 'whoscam-join']});
+    try { const x = await pub(inv.t, `${me} 已加入守護圈。之後 ${name} 遇到詐騙風險時，你會收到通知。`, {title:'GotChaScam 守護圈', tags:['white_check_mark', 'whoscam-join']});
       S.me = S.me || me; S.guarding = S.guarding.filter(g => g.topic !== inv.t); S.guarding.push({topic:inv.t, name, rel, joined:Date.now(), lastId:x.id, alerts:[]});
       S.tab = 'family'; S.page = null; closeSheet(); render(); setTimeout(() => notifySetup(S.guarding.at(-1)), 350);
     } catch (e) { $('#jok').disabled = false; $('#jok').textContent = '同意加入'; toast('連線失敗，請確認網路後再試一次'); } };
 }
 function codeSheet(){
-  sheet(`<div class="joinill">${I('key')}</div><h3 style="text-align:center">輸入家人的邀請代碼</h3><p class="lede" style="text-align:center">請家人在 Whoscam「家人守護 → 邀請家人」產生代碼，8 個英文或數字。</p>
+  sheet(`<div class="joinill">${I('key')}</div><h3 style="text-align:center">輸入家人的邀請代碼</h3><p class="lede" style="text-align:center">請家人在 GotChaScam「家人守護 → 邀請家人」產生代碼，8 個英文或數字。</p>
   <input type="text" id="code" class="codein" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button class="btn" id="codego" style="margin-top:14px">找家人</button>`);
   const inp = $('#code'); inp.oninput = () => { const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); inp.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; };
   inp.onkeydown = e => { if (e.key === 'Enter') $('#codego').click(); };
   $('#codego').onclick = async () => { const raw = inp.value.replace(/-/g, ''); if (raw.length !== 8){ toast('代碼是 8 個英文或數字'); return; }
     const topic = 'whoscam-' + raw.toLowerCase(), b = $('#codego'); b.disabled = true; b.textContent = '尋找中…';
     try { const ms = await pull(topic, 'all'); const iv = [...ms].reverse().find(x => has(x, 'whoscam-invite'));
-      if (!iv){ b.disabled = false; b.textContent = '找家人'; toast('找不到這個代碼，請確認有沒有打錯，或請家人打開 Whoscam 再試'); return; }
+      if (!iv){ b.disabled = false; b.textContent = '找家人'; toast('找不到這個代碼，請確認有沒有打錯，或請家人打開 GotChaScam 再試'); return; }
       let d = {}; try { d = JSON.parse(iv.message); } catch (e) {}
       if (S.circle.some(m => m.topic === topic)){ b.disabled = false; b.textContent = '找家人'; toast('這是你自己產生的代碼，請給家人輸入'); return; }
       joinConfirm({t:topic, n:d.n, r:d.r});
@@ -1345,7 +1346,7 @@ function codeSheet(){
 function notifySetup(g){
   const can = 'Notification' in window, on = can && Notification.permission === 'granted';
   sheet(`<h3>已加入 ${esc(g.name)} 的守護圈</h3><p class="lede">選一種方式收通知，建議兩個都做：</p>
-  <div class="step"><b>1. 打開 Whoscam 時跳出通知</b><span>${on ? '已開啟' : can ? '按下面的按鈕，選「允許」' : '這個瀏覽器不支援，請用第 2 種'}</span>${can && !on ? '<button class="btn soft small" id="nperm">允許通知</button>' : ''}</div>
+  <div class="step"><b>1. 打開 GotChaScam 時跳出通知</b><span>${on ? '已開啟' : can ? '按下面的按鈕，選「允許」' : '這個瀏覽器不支援，請用第 2 種'}</span>${can && !on ? '<button class="btn soft small" id="nperm">允許通知</button>' : ''}</div>
   <div class="step"><b>2. App 關著也收得到（推薦）</b><span>安裝免費的 ntfy App，按 ＋ 訂閱這個頻道：</span><div class="invbox" style="margin:6px 0">${esc(g.topic)}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn plain small" id="ntopic">${I('copy')}複製頻道</button><a class="btn plain small" href="https://ntfy.sh/app" target="_blank" rel="noopener" style="margin:0">下載 ntfy App</a></div></div>
   <button class="btn" data-close style="margin-top:12px">完成</button>`);
@@ -1359,7 +1360,7 @@ function guardSheet(g){
   ${g.removed ? '' : '<button class="btn soft" id="gset" style="margin-top:12px">收不到通知？設定方式</button>'}
   <button class="btn plain" id="gquit" style="margin-top:10px;color:var(--red)">${g.removed ? '刪除' : '退出守護'}</button>`);
   const gs = $('#gset'); if (gs) gs.onclick = () => notifySetup(g);
-  $('#gquit').onclick = async () => { if (!g.removed) { try { await pub(g.topic, `${S.me || '家人'} 已退出守護圈`, {tags:['whoscam-quit'], title:'Whoscam 守護圈'}); } catch (e) {} }
+  $('#gquit').onclick = async () => { if (!g.removed) { try { await pub(g.topic, `${S.me || '家人'} 已退出守護圈`, {tags:['whoscam-quit'], title:'GotChaScam 守護圈'}); } catch (e) {} }
     S.guarding = S.guarding.filter(x => x !== g); closeSheet(); toast(g.removed ? '已刪除' : `已退出 ${g.name} 的守護圈`); render(); };
   save(); render(false);
 }
@@ -1373,7 +1374,7 @@ const FAMILY = {title:() => '家人守護圈', html:() => {
   const act = S.circle.filter(m => m.status === 'active');
   const slots = [0, 1, 2].map(i => { const m = S.circle[i]; return m ? `<button class="slot" data-mem="${m.id}"><span class="face" style="background:${COLORS[m.c] || COLORS[0]}">${esc(m.name.slice(-1))}<span class="st ${m.status === 'pending' ? 'wait' : m.status === 'left' ? 'gone' : ''}"></span></span><b>${esc(m.name)}</b><span>${m.status === 'pending' ? '等對方加入' : m.status === 'left' ? '已退出' : '守護中'}</span></button>` : `<button class="slot" data-add><span class="face empty">${I('plus', 'style="width:30px;height:30px"')}</span><b>邀請家人</b><span>空位</span></button>`; }).join('');
   const gl = S.guarding.map((g, i) => { const a = g.alerts.find(x => !x.test) || g.alerts[0]; const un = g.alerts.filter(x => !x.seen && !x.test).length;
-    return `<button class="gcard ${un ? 'hot' : ''}" data-g="${i}"><span class="face sm" style="background:${COLORS[(i + 1) % 4]}">${esc(g.name.slice(-1))}</span><span><b>${esc(g.name)}${g.rel ? `<em>${esc(g.rel)}</em>` : ''}</b><span>${g.removed ? '已將你移出守護圈' : a ? `${when(a.time)}　${esc(a.test ? '測試通知' : a.title.replace(/^Whoscam：/, ''))}` : '目前一切平安'}</span></span>${un ? `<span class="dot">${un}</span>` : I('chev')}</button>`; }).join('');
+    return `<button class="gcard ${un ? 'hot' : ''}" data-g="${i}"><span class="face sm" style="background:${COLORS[(i + 1) % 4]}">${esc(g.name.slice(-1))}</span><span><b>${esc(g.name)}${g.rel ? `<em>${esc(g.rel)}</em>` : ''}</b><span>${g.removed ? '已將你移出守護圈' : a ? `${when(a.time)}　${esc(a.test ? '測試通知' : a.title.replace(/^(GotChaScam|Whoscam)：/, ''))}` : '目前一切平安'}</span></span>${un ? `<span class="dot">${un}</span>` : I('chev')}</button>`; }).join('');
   return `<div class="famhero">${famIll}<div><b>出事時，讓家人第一時間知道</b><span>有風險時，家人會收到通知和那段可疑對話，馬上了解狀況；他們看不到你的帳戶。</span></div></div>
   <div class="sec"><h3>守護我的人</h3><span class="lede" style="margin:0;font-size:13.5px">${act.length}/3 位守護中</span></div>
   <div class="card"><div class="faces">${slots}</div><div class="lede" style="text-align:center;font-size:13.5px;margin:4px 0 0">${S.me ? `家人看到的你是「${esc(S.me)}」　<button class="link" id="rename" style="min-height:32px;font-size:13.5px">修改</button>` : '點「邀請家人」，用 LINE 傳邀請連結'}</div></div>
@@ -1383,7 +1384,7 @@ const FAMILY = {title:() => '家人守護圈', html:() => {
   ${gl || '<div class="card"><b>還沒有人邀請你</b><div class="lede" style="margin:4px 0 0;font-size:14.5px">家人傳邀請連結給你，打開後按「同意加入」，就會出現在這裡。</div></div>'}
   <button class="btn soft" id="codejoin">${I('key')}輸入家人的邀請代碼</button>
   <div class="sec"><h3>什麼時候通知家人</h3></div><div class="card" style="padding-top:2px;padding-bottom:2px">${[['high', '檢查結果是高風險'], ['recover', '我按下「我被騙了」'], ['ask', '我按「請家人幫我看」']].map(t => `<label class="sw">${t[1]}<input type="checkbox" role="switch" data-trig="${t[0]}" ${S.trig[t[0]] ? 'checked' : ''}></label>`).join('')}<label class="sw"><span>讓家人看到可疑對話<small style="display:block;color:var(--mute);font-size:13px">家人能馬上了解狀況（建議開啟）</small></span><input type="checkbox" role="switch" id="sharechat" ${S.shareChat ? 'checked' : ''}></label></div>
-  <div class="sec"><h3>家人手機會收到</h3></div><div class="pv"><span class="logo">W</span><div><b>Whoscam：${esc(S.me || '你關心的家人')}可能遇到詐騙</b><div>${esc(S.me || '你關心的家人')}剛遇到疑似假投資，打個電話問候吧。${S.shareChat ? '<br>風險：高風險　警訊：保證獲利、要你保密<br><span style="color:var(--mute)">＋ 那段對話（點開可看，紅色標出警訊）</span>' : ''}</div></div></div>
+  <div class="sec"><h3>家人手機會收到</h3></div><div class="pv"><span class="logo">G</span><div><b>GotChaScam：${esc(S.me || '你關心的家人')}可能遇到詐騙</b><div>${esc(S.me || '你關心的家人')}剛遇到疑似假投資，打個電話問候吧。${S.shareChat ? '<br>風險：高風險　警訊：保證獲利、要你保密<br><span style="color:var(--mute)">＋ 那段對話（點開可看，紅色標出警訊）</span>' : ''}</div></div></div>
   <div class="sec"><h3>家人能做什麼</h3></div><div class="cando card"><div><b>可以</b><ul><li><span class="y">✓</span> 收到通知</li>${S.shareChat ? '<li><span class="y">✓</span> 看這次的可疑對話</li>' : ''}<li><span class="y">✓</span> 打電話關心</li><li><span class="y">✓</span> 回覆「我看到了」</li></ul></div><div><b>不可以</b><ul><li><span class="n">✕</span> 看你的帳戶</li><li><span class="n">✕</span> 凍結交易</li><li><span class="n">✕</span> 看其他聊天紀錄</li></ul></div></div>
   <button class="btn plain" id="pause">${S.paused ? '恢復守護' : '暫停通知'}</button>
   <div class="card" style="margin-top:12px"><b>也到銀行設定「指定聯絡人」</b><div class="lede" style="margin:4px 0 0;font-size:14.5px">很多銀行已開辦：解定存或大額匯款時，銀行會通知你指定的家人。</div></div>
@@ -1401,10 +1402,10 @@ const FAMILY = {title:() => '家人守護圈', html:() => {
     const rn = $('#rename'); if (rn) rn.onclick = () => nameSheet();
     const sim = $('#sim'); if (sim) sim.onclick = () => { const m = S.circle.find(x => x.status === 'pending' && !x.topic); m.status = 'active'; S.accepted = true; notify(`${m.name} 已加入守護圈`, '之後遇到高風險時，他會收到通知。'); render(); };
     const tn = $('#testn'); if (tn) tn.onclick = () => { const real = S.circle.filter(m => m.status === 'active' && m.topic); tn.disabled = true;
-      Promise.allSettled(real.map(m => pub(m.topic, `這是 ${S.me || '家人'} 傳的測試通知：守護圈連線正常。`, {title:'Whoscam 守護圈測試', tags:['bell', 'whoscam-test']}))).then(rs => { tn.disabled = false; const bad = rs.filter(x => x.status === 'rejected').length; toast(bad ? '有家人沒送出，請檢查網路' : '測試通知已送出，請家人確認有沒有收到'); }); };
+      Promise.allSettled(real.map(m => pub(m.topic, `這是 ${S.me || '家人'} 傳的測試通知：守護圈連線正常。`, {title:'GotChaScam 守護圈測試', tags:['bell', 'whoscam-test']}))).then(rs => { tn.disabled = false; const bad = rs.filter(x => x.status === 'rejected').length; toast(bad ? '有家人沒送出，請檢查網路' : '測試通知已送出，請家人確認有沒有收到'); }); };
     $$('[data-mem]').forEach(b => b.onclick = () => { const m = S.circle.find(x => x.id == b.dataset.mem); if (m.status === 'pending' && m.topic) { shareSheet(m); return; }
       sheet(`<h3>${esc(m.name)}（${esc(m.rel)}）</h3><p class="lede">${m.status === 'left' ? '他已退出守護圈，可以移除後重新邀請。' : m.status === 'pending' ? '還在等對方同意。' : '守護中：你遇到高風險時，他的手機會收到通知。'}</p><button class="btn red" id="rm">移出守護圈</button><button class="btn plain" data-close style="margin-top:10px">取消</button>`);
-      $('#rm').onclick = () => { if (m.topic && m.status === 'active') pub(m.topic, `${S.me || '家人'} 已將你移出守護圈`, {tags:['whoscam-left'], title:'Whoscam 守護圈'}).catch(() => {});
+      $('#rm').onclick = () => { if (m.topic && m.status === 'active') pub(m.topic, `${S.me || '家人'} 已將你移出守護圈`, {tags:['whoscam-left'], title:'GotChaScam 守護圈'}).catch(() => {});
         S.circle = S.circle.filter(x => x !== m); closeSheet(); toast(`已移除 ${m.name}`); if (S.accepted) tick('t2'); render(); }; });
     $$('[data-g]').forEach(b => b.onclick = () => { const g = S.guarding[+b.dataset.g], un = g.alerts.find(x => !x.seen && !x.test); un ? openCase(g.topic, un.id) : guardSheet(g); });
     $$('[data-trig]').forEach(c => c.onchange = () => { S.trig[c.dataset.trig] = c.checked; save(); });
